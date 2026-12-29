@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Solve Quadratic Equations Using the Discriminant | SolveCalc</title>
+<meta name="description" content="Complete step-by-step guide to solving ax² + bx + c = 0 on SolveCalc using the quadratic formula, discriminant analysis, real and complex roots, and parabola vertex checks.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://sovecalcnet.github.io/blog/quadratic-formula-discriminant-complete-guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SolveCalc">
+<meta property="og:url" content="https://sovecalcnet.github.io/blog/quadratic-formula-discriminant-complete-guide/">
+<meta property="og:title" content="How to Solve Quadratic Equations Using the Discriminant | SolveCalc">
+<meta property="og:description" content="Learn every step of the quadratic formula and discriminant b² - 4ac with real, repeated, and complex examples.">
+<meta property="og:image" content="https://sovecalcnet.github.io/assets/calculator-preview.jpg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#10B981">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+try { if (localStorage.getItem('cs_ui_dark_mode') === '1') document.documentElement.classList.add('dark-theme'); } catch(e) {}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "How to Solve Quadratic Equations Using the Discriminant",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": { "@type": "Organization", "name": "SolveCalc", "url": "https://sovecalcnet.github.io/" },
+      "publisher": { "@type": "Organization", "name": "SolveCalc", "url": "https://solvecalc.site/" },
+      "mainEntityOfPage": "https://sovecalcnet.github.io/blog/quadratic-formula-discriminant-complete-guide/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sovecalcnet.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://sovecalcnet.github.io/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "Quadratic Discriminant Guide", "item": "https://sovecalcnet.github.io/blog/quadratic-formula-discriminant-complete-guide/" }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<header class="cs-site-header">
+    <div class="cs-header-inner">
+        <a href="/" class="cs-brand-link" aria-label="SolveCalc Home"><span class="cs-brand-badge">fx</span><span>SolveCalc</span></a>
+        <nav class="cs-nav" aria-label="Main navigation">
+            <a href="/">Home</a><a href="/quadratic-equation-solver/">Quadratics</a><a href="/loan-emi-mortgage-calculator/">Loans &amp; EMI</a><a href="/compound-interest-apy-calculator/">Compound Interest</a><a href="/linear-system-solver/">Systems</a><a href="/geometry-area-volume-calculator/">Geometry</a><a href="/blog/">Blog</a><a href="/about/">About</a>
+            <button type="button" id="csThemeToggle" class="cs-theme-toggle-btn" aria-label="Toggle dark mode">🌙 Dark</button>
+        </nav>
+    </div>
+</header>
+
+<main>
+  <section class="cs-tool-page-hero">
+    <div class="cs-breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; Quadratic Formula &amp; Discriminant Guide</div>
+    <div class="cs-container" style="max-width:900px;">
+      <span class="cs-blog-pill">Algebra Study Guide &bull; Updated December 2026</span>
+      <h1 class="cs-hero-title" style="font-size:2.15rem; margin:6px 0 10px;">How to Solve Quadratic Equations Step by Step Using the Discriminant</h1>
+      <p class="cs-section-sub" style="margin:0;">Master <code>ax² + bx + c = 0</code> without factoring guesswork — predict real vs complex solutions and locate the parabola vertex cleanly.</p>
+    </div>
+  </section>
+
+  <article class="cs-article-shell" style="margin-top:28px;">
+    <div class="cs-article-box">
+      <div class="cs-verdict-banner">
+        <strong>Quick Summary:</strong> Every quadratic equation in standard form <code>ax² + bx + c = 0</code> (with <code>a &ne; 0</code>) is solved universally by checking its discriminant <code>&Delta; = b² &minus; 4ac</code> first, then applying <code>x = (&minus;b &plusmn; &radic;&Delta;) / (2a)</code>. Test your own coefficients anytime in the <a href="/quadratic-equation-solver/">SolveCalc Quadratic Equation Solver</a>.
+      </div>
+
+      <h2>1. Why Factoring Alone Fails on Real Homework Problems</h2>
+      <p>Textbook problems often start with clean integer factorizations like <code>x² &minus; 5x + 6 = (x &minus; 2)(x &minus; 3) = 0</code>. In physics trajectories, engineering optimization, and financial break-even curves, coefficients rarely split into neat integers. Completing the square once on the general equation produces the universal quadratic formula that works on rational, irrational, and complex roots alike.</p>
+      <div class="cs-formula-banner">x = (&minus;b &plusmn; &radic;(b² &minus; 4ac)) / (2a) &nbsp;&nbsp;|&nbsp;&nbsp; &Delta; = b² &minus; 4ac</div>
+
+      <h2>2. What the Discriminant (&Delta;) Tells You Before Solving</h2>
+      <p>Because <code>&Delta; = b² &minus; 4ac</code> sits inside the square root radical, its sign dictates both the algebraic root count and the geometric shape of the parabola <code>y = ax² + bx + c</code>:</p>
+      <div class="cs-table-wrap">
+        <table class="cs-data-table">
+          <thead><tr><th>Discriminant (&Delta;)</th><th>Sample Equation</th><th>Roots Output</th><th>Geometric Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><strong>&Delta; = 25 (&gt; 0)</strong></td><td><code>2x² &minus; 7x + 3 = 0</code></td><td><code>x₁ = 3, x₂ = 0.5</code></td><td>Parabola intersects x-axis at two distinct points</td></tr>
+            <tr><td><strong>&Delta; = 0</strong></td><td><code>x² &minus; 6x + 9 = 0</code></td><td><code>x = 3</code> (double root)</td><td>Vertex sits right on the x-axis at <code>(3, 0)</code></td></tr>
+            <tr><td><strong>&Delta; = &minus;16 (&lt; 0)</strong></td><td><code>x² + 2x + 5 = 0</code></td><td><code>&minus;1 &plusmn; 2i</code></td><td>Parabola opens upward above x-axis; no real x-intercepts</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. Worked Step-by-Step Proof: Solving 2x² &minus; 7x + 3 = 0</h2>
+      <ol>
+        <li><strong>Rewrite in standard form (<code>= 0</code>):</strong> Verify all terms are on one side: <code>a = 2</code>, <code>b = &minus;7</code>, <code>c = 3</code>.</li>
+        <li><strong>Compute the discriminant carefully:</strong> <code>&Delta; = (&minus;7)² &minus; 4(2)(3) = 49 &minus; 24 = 25</code>. Since <code>25 &gt; 0</code> and is a perfect square, expect two rational real roots.</li>
+        <li><strong>Substitute into the quadratic formula:</strong> <code>x = (&minus;(&minus;7) &plusmn; &radic;25) / (2 &times; 2) = (7 &plusmn; 5) / 4</code>.</li>
+        <li><strong>Evaluate plus and minus branches:</strong>
+          <ul>
+            <li>Upper root: <code>x₁ = (7 + 5) / 4 = 12 / 4 = 3</code></li>
+            <li>Lower root: <code>x₂ = (7 &minus; 5) / 4 = 2 / 4 = 0.5</code></li>
+          </ul>
+        </li>
+        <li><strong>Verify by plugging back in:</strong> <code>2(3)² &minus; 7(3) + 3 = 18 &minus; 21 + 3 = 0</code> ✓</li>
+      </ol>
+
+      <h2>4. Handling Complex Roots When &Delta; &lt; 0</h2>
+      <p>Consider <code>x² + 2x + 5 = 0</code> where <code>a = 1, b = 2, c = 5</code>. The discriminant is <code>2² &minus; 4(1)(5) = 4 &minus; 20 = &minus;16</code>. Using <code>&radic;(&minus;16) = 4i</code>, we get <code>x = (&minus;2 &plusmn; 4i) / 2 = &minus;1 &plusmn; 2i</code>. Complex solutions always appear in conjugate pairs whenever <code>a, b, c</code> are real.</p>
+
+      <h2>5. Four Common Exam Mistakes to Avoid</h2>
+      <ul>
+        <li><strong>Squaring negative <code>b</code> incorrectly:</strong> On many calculators, typing <code>-7^2</code> outputs <code>-49</code> instead of <code>+49</code>. Always wrap negative coefficients in parentheses: <code>(-7)^2</code>.</li>
+        <li><strong>Solving before moving constants to one side:</strong> Never read <code>c = 7</code> in <code>x² + 3x = 7</code>; subtract 7 first so <code>c = &minus;7</code>.</li>
+        <li><strong>Partial fraction cancellation:</strong> Canceling <code>&minus;b</code> with <code>2a</code> without dividing <code>&radic;&Delta;</code> by <code>2a</code> breaks the formula.</li>
+        <li><strong>Forgetting the <code>a = 0</code> check:</strong> If <code>a = 0</code>, the equation is linear (<code>bx + c = 0</code>), and dividing by <code>2a = 0</code> fails.</li>
+      </ul>
+
+      <div class="cs-related-bar">
+        <strong>Next Steps:</strong> Run your own coefficients in the <a href="/quadratic-equation-solver/">Interactive Quadratic Equation Solver</a>, check linear intersections with our <a href="/linear-system-solver/">2×2 Linear System Solver</a>, or explore <a href="https://solvecalc.site/quadratic-formula-calculator/">SolveCalc Main Quadratic Tool (solvecalc.site)</a>.
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="cs-site-footer">
+    <div class="cs-footer-inner">
+        <div><h4>SolveCalc</h4><p style="font-size:0.9rem; line-height:1.65; margin:0;">Free browser-based algebra, geometry, and finance calculators running locally with zero sign-up or server tracking.</p></div>
+        <div><h4>Calculators &amp; Guides</h4><ul><li><a href="/quadratic-equation-solver/">Quadratic Equation Solver</a></li><li><a href="/loan-emi-mortgage-calculator/">Loan &amp; Mortgage EMI</a></li><li><a href="/compound-interest-apy-calculator/">Compound Interest &amp; APY</a></li><li><a href="/linear-system-solver/">2×2 Linear System Solver</a></li><li><a href="/geometry-area-volume-calculator/">Geometry Area &amp; Volume</a></li><li><a href="/blog/">Math &amp; Finance Blog (6)</a></li></ul></div>
+        <div><h4>Full Suite &amp; Support</h4><ul><li><a href="/">Scientific Calculator</a></li><li><a href="/about/">About &amp; Privacy</a></li><li><a href="https://solvecalc.site/">SolveCalc Main Hub (solvecalc.site)</a></li><li><a href="mailto:team@solvecalc.site">team@solvecalc.site</a></li></ul></div>
+    </div>
+    <div class="cs-footer-bottom"><span>&copy; 2026 SolveCalc. Client-Side Educational Computing.</span><span>100% Free &bull; Zero Tracking &bull; No Ads</span></div>
+</footer>
+<script src="/assets/hero-calc.js"></script>
+</body>
+</html>

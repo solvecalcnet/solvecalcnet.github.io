@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2×2 Linear System of Equations Solver | SolveCalc</title>
+<meta name="description" content="Solve two-variable linear equations a1x + b1y = c1 and a2x + b2y = c2 step by step on SolveCalc. Detects unique, zero (parallel), and infinitely many solutions.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://sovecalcnet.github.io/linear-system-solver/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolveCalc">
+<meta property="og:url" content="https://sovecalcnet.github.io/linear-system-solver/">
+<meta property="og:title" content="2×2 Linear System of Equations Solver | SolveCalc">
+<meta property="og:description" content="Solve simultaneous linear equations using Cramer's determinant with full zero-solution and infinite-solution detection.">
+<meta property="og:image" content="https://sovecalcnet.github.io/assets/calculator-preview.jpg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#10B981">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+try { if (localStorage.getItem('cs_ui_dark_mode') === '1') document.documentElement.classList.add('dark-theme'); } catch(e) {}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "SolveCalc 2x2 Linear System Solver",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "All",
+      "url": "https://sovecalcnet.github.io/linear-system-solver/",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sovecalcnet.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "2x2 Linear System Solver", "item": "https://sovecalcnet.github.io/linear-system-solver/" }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<header class="cs-site-header">
+    <div class="cs-header-inner">
+        <a href="/" class="cs-brand-link" aria-label="SolveCalc Home">
+            <span class="cs-brand-badge">fx</span>
+            <span>SolveCalc</span>
+        </a>
+        <nav class="cs-nav" aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/quadratic-equation-solver/">Quadratics</a>
+            <a href="/loan-emi-mortgage-calculator/">Loans &amp; EMI</a>
+            <a href="/compound-interest-apy-calculator/">Compound Interest</a>
+            <a href="/linear-system-solver/">Systems</a>
+            <a href="/geometry-area-volume-calculator/">Geometry</a>
+            <a href="/blog/">Blog</a>
+            <a href="/about/">About</a>
+            <button type="button" id="csThemeToggle" class="cs-theme-toggle-btn" aria-label="Toggle dark mode">🌙 Dark</button>
+        </nav>
+    </div>
+</header>
+
+<main>
+  <section class="cs-tool-page-hero">
+    <div class="cs-breadcrumb"><a href="/">Home</a> &rsaquo; 2×2 Linear System Solver</div>
+    <div class="cs-container" style="max-width:940px;">
+      <h1 class="cs-hero-title" style="font-size:2.1rem; margin:0 0 8px;">2×2 Linear System of Equations Solver</h1>
+      <p class="cs-section-sub" style="margin:0;">Solve simultaneous equations <code>a₁x + b₁y = c₁</code> and <code>a₂x + b₂y = c₂</code> using Cramer's determinant with parallel/coincident checks.</p>
+    </div>
+  </section>
+
+  <div class="cs-tool-card-shell">
+    <p style="font-weight:700; margin:0 0 8px;">Equation 1: a₁x + b₁y = c₁</p>
+    <div class="cs-form-grid">
+      <div class="cs-field"><label for="la1">a₁</label><input type="number" id="la1" step="any" value="2"></div>
+      <div class="cs-field"><label for="lb1">b₁</label><input type="number" id="lb1" step="any" value="3"></div>
+      <div class="cs-field"><label for="lc1">c₁</label><input type="number" id="lc1" step="any" value="12"></div>
+    </div>
+    <p style="font-weight:700; margin:16px 0 8px;">Equation 2: a₂x + b₂y = c₂</p>
+    <div class="cs-form-grid">
+      <div class="cs-field"><label for="la2">a₂</label><input type="number" id="la2" step="any" value="1"></div>
+      <div class="cs-field"><label for="lb2">b₂</label><input type="number" id="lb2" step="any" value="-1"></div>
+      <div class="cs-field"><label for="lc2">c₂</label><input type="number" id="lc2" step="any" value="1"></div>
+    </div>
+    <div class="cs-btn-row">
+      <button type="button" class="cs-btn-calc" id="sCalcBtn">Solve System</button>
+      <button type="button" class="cs-btn-sec" onclick="setSys(2,4,10, 1,2,9)">Zero Solutions (Parallel)</button>
+      <button type="button" class="cs-btn-sec" onclick="setSys(2,4,10, 1,2,5)">Infinite Solutions</button>
+      <button type="button" class="cs-btn-sec" id="sResetBtn">Reset</button>
+    </div>
+    <div id="sOut" class="cs-result-panel"></div>
+  </div>
+
+  <section class="cs-article-shell">
+    <div class="cs-article-box">
+      <h2>Solution Count Rules for 2×2 Systems</h2>
+      <div class="cs-formula-banner">D = a₁b₂ &minus; a₂b₁ &nbsp;|&nbsp; Dx = c₁b₂ &minus; c₂b₁ &nbsp;|&nbsp; Dy = a₁c₂ &minus; a₂c₁</div>
+      <ul>
+        <li><strong>One Unique Solution (<code>D &ne; 0</code>):</strong> The two lines intersect at a single coordinate <code>(Dx/D, Dy/D)</code>.</li>
+        <li><strong>Zero Solutions (Inconsistent):</strong> Same slopes (<code>D = 0</code>), different y-intercepts — parallel lines never meet.</li>
+        <li><strong>Infinitely Many Solutions (Dependent):</strong> One equation is a non-zero scalar multiple of the other — every point on the line satisfies both.</li>
+      </ul>
+      <div class="cs-related-bar">
+        <strong>Learn More:</strong> Read <a href="/blog/linear-equations-zero-one-infinite-solutions/">Linear Equations: Unique, Zero, and Infinitely Many Solutions Explained</a>, or open the full suite at <a href="https://solvecalc.site/system-of-equations-solver/">solvecalc.site/system-of-equations-solver/</a>.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="cs-site-footer">
+    <div class="cs-footer-inner">
+        <div><h4>SolveCalc</h4><p style="font-size:0.9rem; line-height:1.65; margin:0;">Free browser-based algebra, geometry, and finance calculators running locally with zero sign-up or server tracking.</p></div>
+        <div><h4>Calculators &amp; Guides</h4><ul><li><a href="/quadratic-equation-solver/">Quadratic Equation Solver</a></li><li><a href="/loan-emi-mortgage-calculator/">Loan &amp; Mortgage EMI</a></li><li><a href="/compound-interest-apy-calculator/">Compound Interest &amp; APY</a></li><li><a href="/linear-system-solver/">2×2 Linear System Solver</a></li><li><a href="/geometry-area-volume-calculator/">Geometry Area &amp; Volume</a></li><li><a href="/blog/">Math &amp; Finance Blog (6)</a></li></ul></div>
+        <div><h4>Full Suite &amp; Support</h4><ul><li><a href="/">Scientific Calculator</a></li><li><a href="/about/">About &amp; Privacy</a></li><li><a href="https://solvecalc.site/">SolveCalc Main Hub (solvecalc.site)</a></li><li><a href="mailto:team@solvecalc.site">team@solvecalc.site</a></li></ul></div>
+    </div>
+    <div class="cs-footer-bottom"><span>&copy; 2026 SolveCalc. Client-Side Educational Computing.</span><span>100% Free &bull; Zero Tracking &bull; No Ads</span></div>
+</footer>
+
+<script>
+function setSys(a1,b1,c1,a2,b2,c2){
+  document.getElementById('la1').value = a1; document.getElementById('lb1').value = b1; document.getElementById('lc1').value = c1;
+  document.getElementById('la2').value = a2; document.getElementById('lb2').value = b2; document.getElementById('lc2').value = c2;
+  calcSys();
+}
+function fmt(n){ return Math.abs(n) < 1e-12 ? '0' : String(Math.round(n * 1e6) / 1e6); }
+function calcSys(){
+  const a1 = parseFloat(document.getElementById('la1').value);
+  const b1 = parseFloat(document.getElementById('lb1').value);
+  const c1 = parseFloat(document.getElementById('lc1').value);
+  const a2 = parseFloat(document.getElementById('la2').value);
+  const b2 = parseFloat(document.getElementById('lb2').value);
+  const c2 = parseFloat(document.getElementById('lc2').value);
+  const out = document.getElementById('sOut');
+  if ([a1,b1,c1,a2,b2,c2].some(v => Number.isNaN(v) || !Number.isFinite(v))) {
+    out.innerHTML = '<strong>Invalid Input:</strong> Please enter finite real numbers in all six fields.';
+    return;
+  }
+  const D = a1*b2 - a2*b1;
+  const Dx = c1*b2 - c2*b1;
+  const Dy = a1*c2 - a2*c1;
+  if (Math.abs(D) > 1e-12) {
+    const x = Dx / D, y = Dy / D;
+    out.innerHTML = '<strong>Unique Solution:</strong> (x, y) = (' + fmt(x) + ', ' + fmt(y) + ')' +
+      '<div class="cs-steps-list">' +
+      '<div><strong>Step 1:</strong> Determinant D = a₁b₂ − a₂b₁ = ' + fmt(D) + ' (≠ 0, lines intersect)</div>' +
+      '<div><strong>Step 2:</strong> x = Dx / D = ' + fmt(Dx) + ' / ' + fmt(D) + ' = <strong>' + fmt(x) + '</strong></div>' +
+      '<div><strong>Step 3:</strong> y = Dy / D = ' + fmt(Dy) + ' / ' + fmt(D) + ' = <strong>' + fmt(y) + '</strong></div>' +
+      '</div>';
+    return;
+  }
+  const eq1ZeroCoeffs = Math.abs(a1) < 1e-12 && Math.abs(b1) < 1e-12;
+  const eq2ZeroCoeffs = Math.abs(a2) < 1e-12 && Math.abs(b2) < 1e-12;
+  if ((eq1ZeroCoeffs && Math.abs(c1) > 1e-12) || (eq2ZeroCoeffs && Math.abs(c2) > 1e-12) || Math.abs(Dx) > 1e-12 || Math.abs(Dy) > 1e-12) {
+    out.innerHTML = '<strong>Zero Solutions (Parallel / Inconsistent System):</strong> No point (x, y) satisfies both equations.' +
+      '<div class="cs-steps-list"><div><strong>Proof:</strong> Determinant D = 0 while constant ratios diverge (Dx = ' + fmt(Dx) + ', Dy = ' + fmt(Dy) + ').</div></div>';
+  } else {
+    out.innerHTML = '<strong>Infinitely Many Solutions (Coincident Lines):</strong> Both equations describe the same line.' +
+      '<div class="cs-steps-list"><div><strong>Proof:</strong> D = 0, Dx = 0, and Dy = 0 — infinitely many (x, y) pairs lie on this line.</div></div>';
+  }
+}
+document.addEventListener('DOMContentLoaded', function(){
+  document.getElementById('sCalcBtn').addEventListener('click', calcSys);
+  document.getElementById('sResetBtn').addEventListener('click', function(){ setSys(2,3,12, 1,-1,1); });
+  calcSys();
+});
+</script>
+<script src="/assets/hero-calc.js"></script>
+</body>
+</html>

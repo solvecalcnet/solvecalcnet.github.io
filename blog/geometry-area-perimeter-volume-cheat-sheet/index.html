@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D Area, Perimeter &amp; 3D Volume Formulas Cheat Sheet | SolveCalc</title>
+<meta name="description" content="Complete 2D and 3D geometry formula cheat sheet on SolveCalc covering circles, triangles (Heron's formula), trapezoids, cylinders, cones, and spheres with worked measurement examples.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://sovecalcnet.github.io/blog/geometry-area-perimeter-volume-cheat-sheet/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SolveCalc">
+<meta property="og:url" content="https://sovecalcnet.github.io/blog/geometry-area-perimeter-volume-cheat-sheet/">
+<meta property="og:title" content="2D Area, Perimeter &amp; 3D Volume Formulas Cheat Sheet | SolveCalc">
+<meta property="og:description" content="Classroom reference guide for 2D perimeter/area and 3D surface area/volume formulas with unit checks.">
+<meta property="og:image" content="https://sovecalcnet.github.io/assets/calculator-preview.jpg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#10B981">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+try { if (localStorage.getItem('cs_ui_dark_mode') === '1') document.documentElement.classList.add('dark-theme'); } catch(e) {}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "2D Area, Perimeter & 3D Volume Formulas: Classroom Cheat Sheet",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": { "@type": "Organization", "name": "SolveCalc", "url": "https://sovecalcnet.github.io/" },
+      "publisher": { "@type": "Organization", "name": "SolveCalc", "url": "https://solvecalc.site/" },
+      "mainEntityOfPage": "https://sovecalcnet.github.io/blog/geometry-area-perimeter-volume-cheat-sheet/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sovecalcnet.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://sovecalcnet.github.io/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "Geometry Formula Cheat Sheet", "item": "https://sovecalcnet.github.io/blog/geometry-area-perimeter-volume-cheat-sheet/" }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<header class="cs-site-header">
+    <div class="cs-header-inner">
+        <a href="/" class="cs-brand-link" aria-label="SolveCalc Home"><span class="cs-brand-badge">fx</span><span>SolveCalc</span></a>
+        <nav class="cs-nav" aria-label="Main navigation">
+            <a href="/">Home</a><a href="/quadratic-equation-solver/">Quadratics</a><a href="/loan-emi-mortgage-calculator/">Loans &amp; EMI</a><a href="/compound-interest-apy-calculator/">Compound Interest</a><a href="/linear-system-solver/">Systems</a><a href="/geometry-area-volume-calculator/">Geometry</a><a href="/blog/">Blog</a><a href="/about/">About</a>
+            <button type="button" id="csThemeToggle" class="cs-theme-toggle-btn" aria-label="Toggle dark mode">🌙 Dark</button>
+        </nav>
+    </div>
+</header>
+
+<main>
+  <section class="cs-tool-page-hero">
+    <div class="cs-breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; Geometry Formulas Cheat Sheet</div>
+    <div class="cs-container" style="max-width:900px;">
+      <span class="cs-blog-pill">Geometry Reference &bull; Updated December 2026</span>
+      <h1 class="cs-hero-title" style="font-size:2.15rem; margin:6px 0 10px;">2D Area, Perimeter &amp; 3D Volume Formulas: Complete Reference Sheet</h1>
+      <p class="cs-section-sub" style="margin:0;">Every core polygon, circle, prism, cylinder, cone, and sphere equation in one structured reference with worked measurements.</p>
+    </div>
+  </section>
+
+  <article class="cs-article-shell" style="margin-top:28px;">
+    <div class="cs-article-box">
+      <div class="cs-verdict-banner">
+        <strong>Dimensional Check Tip:</strong> Perimeter uses <strong>1D linear units</strong> (<code>cm, ft, m</code>), area and surface area use <strong>2D square units</strong> (<code>m²</code>), and volume uses <strong>3D cubic units</strong> (<code>m³</code>). Compute exact shapes instantly in the <a href="/geometry-area-volume-calculator/">SolveCalc Geometry Area &amp; Volume Calculator</a>.
+      </div>
+
+      <h2>1. 2D Shapes: Area &amp; Perimeter Formulas</h2>
+      <div class="cs-table-wrap">
+        <table class="cs-data-table">
+          <thead><tr><th>2D Shape</th><th>Area Formula</th><th>Perimeter / Circumference</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Rectangle</strong></td><td><code>A = l &times; w</code></td><td><code>P = 2(l + w)</code></td></tr>
+            <tr><td><strong>Triangle (base/height)</strong></td><td><code>A = &frac12; &times; b &times; h</code></td><td><code>P = a + b + c</code></td></tr>
+            <tr><td><strong>Triangle (Heron 3-side)</strong></td><td><code>A = &radic;(s(s&minus;a)(s&minus;b)(s&minus;c))</code></td><td><code>s = (a + b + c) / 2</code></td></tr>
+            <tr><td><strong>Trapezoid</strong></td><td><code>A = &frac12;(b₁ + b₂) &times; h</code></td><td>Sum of all 4 outer sides</td></tr>
+            <tr><td><strong>Circle</strong></td><td><code>A = &pi;r²</code></td><td><code>C = 2&pi;r = &pi;d</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. 3D Solids: Surface Area &amp; Volume Formulas</h2>
+      <div class="cs-table-wrap">
+        <table class="cs-data-table">
+          <thead><tr><th>3D Solid</th><th>Volume Formula</th><th>Total Surface Area</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Rectangular Prism</strong></td><td><code>V = l &times; w &times; h</code></td><td><code>SA = 2(lw + lh + wh)</code></td></tr>
+            <tr><td><strong>Right Cylinder</strong></td><td><code>V = &pi;r²h</code></td><td><code>SA = 2&pi;r(r + h)</code></td></tr>
+            <tr><td><strong>Right Circular Cone</strong></td><td><code>V = (1/3)&pi;r²h</code></td><td><code>SA = &pi;r(r + &radic;(r² + h²))</code></td></tr>
+            <tr><td><strong>Sphere</strong></td><td><code>V = (4/3)&pi;r³</code></td><td><code>SA = 4&pi;r²</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. Worked Example: 3-4-5 Right Triangle + Cylinder</h2>
+      <ul>
+        <li><strong>Heron Check (3, 4, 5):</strong> Semi-perimeter <code>s = (3 + 4 + 5) / 2 = 6</code>. Area <code>= &radic;(6 &times; 3 &times; 2 &times; 1) = &radic;36 = 6 sq units</code> (matches <code>&frac12; &times; 3 &times; 4 = 6</code> ✓).</li>
+        <li><strong>Cylinder (r = 5, h = 12):</strong> Volume <code>= &pi;(25)(12) = 300&pi; &approx; 942.4778 cubic units</code>; Total Surface Area <code>= 2&pi;(5)(5 + 12) = 170&pi; &approx; 534.0708 sq units</code>.</li>
+      </ul>
+
+      <div class="cs-related-bar">
+        <strong>Calculate Live:</strong> Open the <a href="/geometry-area-volume-calculator/">Geometry Area &amp; Volume Calculator</a>, check printable formula guides at <a href="https://solvecalc.site/cheat-sheets/">solvecalc.site/cheat-sheets/</a>, or test roots with our <a href="/quadratic-equation-solver/">Quadratic Solver</a>.
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="cs-site-footer">
+    <div class="cs-footer-inner">
+        <div><h4>SolveCalc</h4><p style="font-size:0.9rem; line-height:1.65; margin:0;">Free browser-based algebra, geometry, and finance calculators running locally with zero sign-up or server tracking.</p></div>
+        <div><h4>Calculators &amp; Guides</h4><ul><li><a href="/quadratic-equation-solver/">Quadratic Equation Solver</a></li><li><a href="/loan-emi-mortgage-calculator/">Loan &amp; Mortgage EMI</a></li><li><a href="/compound-interest-apy-calculator/">Compound Interest &amp; APY</a></li><li><a href="/linear-system-solver/">2×2 Linear System Solver</a></li><li><a href="/geometry-area-volume-calculator/">Geometry Area &amp; Volume</a></li><li><a href="/blog/">Math &amp; Finance Blog (6)</a></li></ul></div>
+        <div><h4>Full Suite &amp; Support</h4><ul><li><a href="/">Scientific Calculator</a></li><li><a href="/about/">About &amp; Privacy</a></li><li><a href="https://solvecalc.site/">SolveCalc Main Hub (solvecalc.site)</a></li><li><a href="mailto:team@solvecalc.site">team@solvecalc.site</a></li></ul></div>
+    </div>
+    <div class="cs-footer-bottom"><span>&copy; 2026 SolveCalc. Client-Side Educational Computing.</span><span>100% Free &bull; Zero Tracking &bull; No Ads</span></div>
+</footer>
+<script src="/assets/hero-calc.js"></script>
+</body>
+</html>

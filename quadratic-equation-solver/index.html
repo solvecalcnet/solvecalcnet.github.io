@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadratic Equation Solver (Real &amp; Complex Roots) | SolveCalc</title>
+<meta name="description" content="Solve ax² + bx + c = 0 step by step on SolveCalc. Computes discriminant b² - 4ac, real or complex conjugate roots, linear fallback when a=0, and parabola vertex.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://sovecalcnet.github.io/quadratic-equation-solver/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolveCalc">
+<meta property="og:url" content="https://sovecalcnet.github.io/quadratic-equation-solver/">
+<meta property="og:title" content="Quadratic Equation Solver (Real &amp; Complex Roots) | SolveCalc">
+<meta property="og:description" content="Solve quadratic equations step by step with discriminant analysis, complex roots, and parabola vertex calculation.">
+<meta property="og:image" content="https://sovecalcnet.github.io/assets/calculator-preview.jpg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#10B981">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+try { if (localStorage.getItem('cs_ui_dark_mode') === '1') document.documentElement.classList.add('dark-theme'); } catch(e) {}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "SolveCalc Quadratic Equation Solver",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "All",
+      "url": "https://sovecalcnet.github.io/quadratic-equation-solver/",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sovecalcnet.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Quadratic Equation Solver", "item": "https://sovecalcnet.github.io/quadratic-equation-solver/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What if coefficient a is 0 in ax^2 + bx + c = 0?", "acceptedAnswer": { "@type": "Answer", "text": "When a equals 0, the equation reduces to a linear equation bx + c = 0. SolveCalc detects this automatically and solves x = -c/b cleanly instead of dividing by zero." } },
+        { "@type": "Question", "name": "What does a negative discriminant tell you?", "acceptedAnswer": { "@type": "Answer", "text": "When b^2 - 4ac is negative, the parabola never crosses the horizontal x-axis, and the equation has two complex conjugate solutions involving the imaginary unit i." } }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<header class="cs-site-header">
+    <div class="cs-header-inner">
+        <a href="/" class="cs-brand-link" aria-label="SolveCalc Home">
+            <span class="cs-brand-badge">fx</span>
+            <span>SolveCalc</span>
+        </a>
+        <nav class="cs-nav" aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/quadratic-equation-solver/">Quadratics</a>
+            <a href="/loan-emi-mortgage-calculator/">Loans &amp; EMI</a>
+            <a href="/compound-interest-apy-calculator/">Compound Interest</a>
+            <a href="/linear-system-solver/">Systems</a>
+            <a href="/geometry-area-volume-calculator/">Geometry</a>
+            <a href="/blog/">Blog</a>
+            <a href="/about/">About</a>
+            <button type="button" id="csThemeToggle" class="cs-theme-toggle-btn" aria-label="Toggle dark mode">🌙 Dark</button>
+        </nav>
+    </div>
+</header>
+
+<main>
+  <section class="cs-tool-page-hero">
+    <div class="cs-breadcrumb"><a href="/">Home</a> &rsaquo; Quadratic Equation Solver</div>
+    <div class="cs-container" style="max-width:940px;">
+      <h1 class="cs-hero-title" style="font-size:2.1rem; margin:0 0 8px;">Quadratic Equation Solver (ax² + bx + c = 0)</h1>
+      <p class="cs-section-sub" style="margin:0;">Calculate real or complex roots, discriminant &Delta; = b² &minus; 4ac, and parabola vertex coordinates instantly.</p>
+    </div>
+  </section>
+
+  <div class="cs-tool-card-shell">
+    <div class="cs-form-grid">
+      <div class="cs-field">
+        <label for="qa">Coefficient a (ax²)</label>
+        <input type="number" id="qa" step="any" value="2">
+      </div>
+      <div class="cs-field">
+        <label for="qb">Coefficient b (bx)</label>
+        <input type="number" id="qb" step="any" value="-7">
+      </div>
+      <div class="cs-field">
+        <label for="qc">Constant c</label>
+        <input type="number" id="qc" step="any" value="3">
+      </div>
+    </div>
+    <div class="cs-btn-row">
+      <button type="button" class="cs-btn-calc" id="qCalcBtn">Solve Quadratic</button>
+      <button type="button" class="cs-btn-sec" onclick="setQuad(1,-6,9)">&Delta; = 0 (One Root)</button>
+      <button type="button" class="cs-btn-sec" onclick="setQuad(1,2,5)">&Delta; &lt; 0 (Complex)</button>
+      <button type="button" class="cs-btn-sec" onclick="setQuad(0,4,-12)">a = 0 (Linear)</button>
+      <button type="button" class="cs-btn-sec" id="qResetBtn">Reset</button>
+    </div>
+    <div id="qOut" class="cs-result-panel"></div>
+  </div>
+
+  <section class="cs-article-shell">
+    <div class="cs-article-box">
+      <h2>How the Quadratic Formula Works</h2>
+      <p>Any quadratic equation written in standard form <code>ax² + bx + c = 0</code> (with <code>a &ne; 0</code>) has roots determined by completing the square:</p>
+      <div class="cs-formula-banner">x = (&minus;b &plusmn; &radic;(b² &minus; 4ac)) / (2a) &nbsp;|&nbsp; Vertex h = &minus;b/(2a), k = ah² + bh + c</div>
+
+      <h2>Interpreting the Discriminant (&Delta; = b² &minus; 4ac)</h2>
+      <div class="cs-table-wrap">
+        <table class="cs-data-table">
+          <thead><tr><th>Discriminant Value</th><th>Number &amp; Type of Solutions</th><th>Graph on x-Axis</th></tr></thead>
+          <tbody>
+            <tr><td><strong>&Delta; &gt; 0</strong></td><td>2 distinct real roots</td><td>Parabola crosses x-axis twice</td></tr>
+            <tr><td><strong>&Delta; = 0</strong></td><td>1 repeated real root (double root)</td><td>Vertex touches x-axis at one point</td></tr>
+            <tr><td><strong>&Delta; &lt; 0</strong></td><td>2 complex conjugate roots (<code>&alpha; &plusmn; &beta;i</code>)</td><td>Parabola lies entirely above or below x-axis</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Common Mistakes &amp; Limitations</h2>
+      <ul>
+        <li><strong>Dropping negative signs on <code>b</code>:</strong> If <code>b = &minus;7</code>, then <code>&minus;b = +7</code> and <code>b² = +49</code> (not <code>&minus;49</code>).</li>
+        <li><strong>Dividing by <code>2a</code> only partially:</strong> Both <code>&minus;b</code> and <code>&plusmn;&radic;&Delta;</code> must be divided by <code>2a</code>.</li>
+        <li><strong>Setting <code>a = 0</code>:</strong> If <code>a = 0</code>, the equation is linear, not quadratic. SolveCalc handles this edge case cleanly.</li>
+      </ul>
+
+      <div class="cs-related-bar">
+        <strong>Learn More:</strong> Read our deep <a href="/blog/quadratic-formula-discriminant-complete-guide/">Complete Quadratic Discriminant Guide</a>, solve simultaneous equations with the <a href="/linear-system-solver/">2×2 Linear System Solver</a>, or explore all 46 calculators on <a href="https://solvecalc.site/quadratic-formula-calculator/">solvecalc.site</a>.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="cs-site-footer">
+    <div class="cs-footer-inner">
+        <div><h4>SolveCalc</h4><p style="font-size:0.9rem; line-height:1.65; margin:0;">Free browser-based algebra, geometry, and finance calculators running locally with zero sign-up or server tracking.</p></div>
+        <div><h4>Calculators &amp; Guides</h4><ul><li><a href="/quadratic-equation-solver/">Quadratic Equation Solver</a></li><li><a href="/loan-emi-mortgage-calculator/">Loan &amp; Mortgage EMI</a></li><li><a href="/compound-interest-apy-calculator/">Compound Interest &amp; APY</a></li><li><a href="/linear-system-solver/">2×2 Linear System Solver</a></li><li><a href="/geometry-area-volume-calculator/">Geometry Area &amp; Volume</a></li><li><a href="/blog/">Math &amp; Finance Blog (6)</a></li></ul></div>
+        <div><h4>Full Suite &amp; Support</h4><ul><li><a href="/">Scientific Calculator</a></li><li><a href="/about/">About &amp; Privacy</a></li><li><a href="https://solvecalc.site/">SolveCalc Main Hub (solvecalc.site)</a></li><li><a href="mailto:team@solvecalc.site">team@solvecalc.site</a></li></ul></div>
+    </div>
+    <div class="cs-footer-bottom"><span>&copy; 2026 SolveCalc. Client-Side Educational Computing.</span><span>100% Free &bull; Zero Tracking &bull; No Ads</span></div>
+</footer>
+
+<script>
+function setQuad(a,b,c){
+  document.getElementById('qa').value = a;
+  document.getElementById('qb').value = b;
+  document.getElementById('qc').value = c;
+  solveQuad();
+}
+function fmt(n){ return Math.abs(n) < 1e-12 ? '0' : String(Math.round(n * 1e6) / 1e6); }
+function solveQuad(){
+  const a = parseFloat(document.getElementById('qa').value);
+  const b = parseFloat(document.getElementById('qb').value);
+  const c = parseFloat(document.getElementById('qc').value);
+  const out = document.getElementById('qOut');
+  if ([a,b,c].some(v => Number.isNaN(v) || !Number.isFinite(v))) {
+    out.innerHTML = '<strong>Invalid Input:</strong> Please enter finite real numbers for a, b, and c.';
+    return;
+  }
+  if (Math.abs(a) < 1e-12) {
+    if (Math.abs(b) < 1e-12) {
+      out.innerHTML = Math.abs(c) < 1e-12
+        ? '<strong>Identity (0 = 0):</strong> Infinitely many solutions (all real x).'
+        : '<strong>Contradiction:</strong> Zero solutions (constant ' + fmt(c) + ' ≠ 0).';
+      return;
+    }
+    const x = -c / b;
+    out.innerHTML = '<strong>Linear Mode (a = 0):</strong> x = ' + fmt(x) +
+      '<div class="cs-steps-list"><div><strong>Step 1:</strong> Since a = 0, equation reduces to ' + fmt(b) + 'x + (' + fmt(c) + ') = 0</div>' +
+      '<div><strong>Step 2:</strong> x = −(' + fmt(c) + ') / ' + fmt(b) + ' = <strong>' + fmt(x) + '</strong></div></div>';
+    return;
+  }
+  const disc = b*b - 4*a*c;
+  const h = -b / (2*a);
+  const k = a*h*h + b*h + c;
+  let rootsHtml = '', nature = '';
+  if (disc > 1e-12) {
+    const sq = Math.sqrt(disc);
+    const x1 = (-b + sq) / (2*a);
+    const x2 = (-b - sq) / (2*a);
+    nature = 'Two distinct real roots (Δ > 0)';
+    rootsHtml = 'x₁ = ' + fmt(x1) + ' ,  x₂ = ' + fmt(x2);
+  } else if (Math.abs(disc) <= 1e-12) {
+    const x1 = -b / (2*a);
+    nature = 'One repeated real root (Δ = 0)';
+    rootsHtml = 'x = ' + fmt(x1) + ' (multiplicity 2)';
+  } else {
+    const real = -b / (2*a);
+    const imag = Math.sqrt(-disc) / Math.abs(2*a);
+    nature = 'Two complex conjugate roots (Δ < 0)';
+    rootsHtml = 'x₁ = ' + fmt(real) + ' + ' + fmt(imag) + 'i ,  x₂ = ' + fmt(real) + ' − ' + fmt(imag) + 'i';
+  }
+  out.innerHTML = '<strong>Solutions:</strong> ' + rootsHtml +
+    '<div class="cs-steps-list">' +
+    '<div><strong>Step 1 (Discriminant):</strong> Δ = b² − 4ac = (' + fmt(b) + ')² − 4(' + fmt(a) + ')(' + fmt(c) + ') = <strong>' + fmt(disc) + '</strong></div>' +
+    '<div><strong>Step 2 (Root Nature):</strong> ' + nature + '</div>' +
+    '<div><strong>Step 3 (Parabola Vertex):</strong> (h, k) = (' + fmt(h) + ', ' + fmt(k) + ')</div>' +
+    '</div>';
+}
+document.addEventListener('DOMContentLoaded', function(){
+  document.getElementById('qCalcBtn').addEventListener('click', solveQuad);
+  document.getElementById('qResetBtn').addEventListener('click', function(){ setQuad(2,-7,3); });
+  solveQuad();
+});
+</script>
+<script src="/assets/hero-calc.js"></script>
+</body>
+</html>

@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SolveCalc — Free Scientific Calculator, Algebra &amp; Finance Suite</title>
+<meta name="description" content="SolveCalc is a free online scientific calculator, quadratic solver, loan EMI estimator, compound interest tool, and geometry reference hub running locally in your browser.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://sovecalcnet.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolveCalc">
+<meta property="og:url" content="https://sovecalcnet.github.io/">
+<meta property="og:title" content="SolveCalc — Free Scientific Calculator, Algebra &amp; Finance Suite">
+<meta property="og:description" content="SolveCalc is a free online scientific calculator, quadratic solver, loan EMI estimator, compound interest tool, and geometry reference hub running locally in your browser.">
+<meta property="og:image" content="https://sovecalcnet.github.io/assets/calculator-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SolveCalc — Free Scientific Calculator, Algebra &amp; Finance Suite">
+<meta name="twitter:description" content="Free client-side scientific calculator, quadratic solver, loan EMI estimator, compound interest tool, and deep step-by-step math study guides.">
+<meta name="twitter:image" content="https://sovecalcnet.github.io/assets/calculator-preview.jpg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#10B981">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+try { if (localStorage.getItem('cs_ui_dark_mode') === '1') document.documentElement.classList.add('dark-theme'); } catch(e) {}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://sovecalcnet.github.io/#organization",
+      "name": "SolveCalc",
+      "url": "https://sovecalcnet.github.io/",
+      "sameAs": ["https://solvecalc.site/"],
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sovecalcnet.github.io/assets/calculator-preview.jpg",
+        "width": 800,
+        "height": 800
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sovecalcnet.github.io/#website",
+      "name": "SolveCalc",
+      "url": "https://sovecalcnet.github.io/",
+      "publisher": { "@id": "https://sovecalcnet.github.io/#organization" },
+      "description": "Free client-side scientific calculator, quadratic solver, loan EMI calculator, compound interest estimator, linear system solver, geometry calculator, and study guides."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "SolveCalc Algebra, Finance & Geometry Suite",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "All",
+      "url": "https://sovecalcnet.github.io/",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is SolveCalc?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SolveCalc is a free, browser-based scientific calculator and mathematical reference hub featuring step-by-step solvers for quadratic equations, 2x2 linear systems, monthly loan amortization, compound interest APY, and 2D/3D geometry formulas, connected with the main 46-tool suite at solvecalc.site."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the Code Mode switch on the calculator work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Switching Code Mode ON above the scientific keypad redirects you straight to our full 46-tool portal at solvecalc.site, while all calculators, scratch notes, and study guides here stay open with zero registration."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the Quadratic Solver handle negative discriminants?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When b^2 - 4ac is less than zero, the Quadratic Equation Solver automatically detects the negative discriminant and outputs exact complex conjugate roots in a + bi and a - bi form along with vertex coordinates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the Loan EMI Calculator work for 0% interest promotional loans?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. If the annual interest rate is 0%, the calculator avoids division by zero and cleanly divides total loan principal by the total number of monthly payments."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my numbers or scratchpad notes sent to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Every formula executes locally inside your browser using JavaScript. Scratchpad text and selected themes stay strictly in your device localStorage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I export or print my scratch notes for homework?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Use the Ruled Scratch Notes toolbar below the keypad to insert answers in one click, download a .txt file, or print/save a clean A4 PDF proof sheet."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<header class="cs-site-header">
+    <div class="cs-header-inner">
+        <a href="/" class="cs-brand-link" aria-label="SolveCalc Home">
+            <span class="cs-brand-badge">fx</span>
+            <span>SolveCalc</span>
+        </a>
+        <nav class="cs-nav" aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/quadratic-equation-solver/">Quadratics</a>
+            <a href="/loan-emi-mortgage-calculator/">Loans &amp; EMI</a>
+            <a href="/compound-interest-apy-calculator/">Compound Interest</a>
+            <a href="/linear-system-solver/">Systems</a>
+            <a href="/geometry-area-volume-calculator/">Geometry</a>
+            <a href="/blog/">Blog</a>
+            <a href="/about/">About</a>
+            <button type="button" id="csThemeToggle" class="cs-theme-toggle-btn" aria-label="Toggle dark mode">🌙 Dark</button>
+        </nav>
+    </div>
+</header>
+
+<main class="cs-wrapper">
+    <!-- 1. HERO SPLIT + TACTILE SCIENTIFIC CALCULATOR -->
+    <section class="cs-hero-section">
+        <div class="cs-container">
+            <div class="cs-hero-split">
+                <div class="cs-hero-intro-block">
+                    <span class="cs-section-badge">📐 Algebra, Finance &amp; Geometry Suite</span>
+                    <h1 class="cs-hero-title">SolveCalc — Free Scientific Calculator, <span>Algebra &amp; Finance</span> Hub</h1>
+                    <p class="cs-hero-subtitle">
+                        <strong>SolveCalc</strong> helps students, teachers, and small business owners solve scientific expressions, quadratic equations, loan EMI schedules, compound interest APY, linear systems, and 2D/3D geometry right inside the browser — or flip <strong>Code Mode</strong> to jump straight to our full 46-tool suite at <a href="https://solvecalc.site/" style="color:var(--cs-primary-dark); font-weight:700; text-decoration:underline;">solvecalc.site</a>.
+                    </p>
+                    <div class="cs-cta-wrap">
+                        <a href="/quadratic-equation-solver/" class="cs-btn-main"><span>Quadratic Solver →</span></a>
+                        <a href="/loan-emi-mortgage-calculator/" class="cs-btn-outline"><span>Loan EMI Estimator</span></a>
+                        <a href="/blog/" class="cs-btn-outline"><span>📚 Study Guides (6)</span></a>
+                    </div>
+                </div>
+
+                <div class="cs-hero-trust-block">
+                    <div class="cs-hero-trust-strip">
+                        <div class="cs-stat-item"><span class="cs-stat-num">5 Solvers</span><span class="cs-stat-label">Algebra, Finance, Geometry</span></div>
+                        <div class="cs-stat-item"><span class="cs-stat-num">6 Guides</span><span class="cs-stat-label">Deep Formula Walkthroughs</span></div>
+                        <div class="cs-stat-item"><span class="cs-stat-num">7 Themes</span><span class="cs-stat-label">Classic, iOS, Minimal, Teal</span></div>
+                        <div class="cs-stat-item"><span class="cs-stat-num">0 Logs</span><span class="cs-stat-label">100% Browser Privacy</span></div>
+                    </div>
+                    <div class="cs-hero-quick-links">
+                        <span style="font-size:0.78rem; font-weight:700; color:var(--cs-slate-500); text-transform:uppercase;">Quick Launch:</span>
+                        <a href="/quadratic-equation-solver/" class="cs-quick-chip">Quadratic Formula</a>
+                        <a href="/loan-emi-mortgage-calculator/" class="cs-quick-chip">Mortgage / EMI</a>
+                        <a href="/compound-interest-apy-calculator/" class="cs-quick-chip">Compound APY</a>
+                        <a href="/linear-system-solver/" class="cs-quick-chip">2×2 Systems</a>
+                        <a href="/geometry-area-volume-calculator/" class="cs-quick-chip">Area &amp; Volume</a>
+                    </div>
+                </div>
+
+                <div class="cs-hero-right" id="scientific-calculator">
+                    <div class="cs-theme-selector-bar">
+                        <button type="button" class="cs-theme-btn active" data-theme="theme-classic">
+                            <span class="cs-theme-dot" style="background:#CC7A29;"></span> Classic
+                        </button>
+                        <button type="button" class="cs-theme-btn" data-theme="theme-ios">
+                            <span class="cs-theme-dot" style="background:#FF9F0A;"></span> iOS
+                        </button>
+                        <button type="button" class="cs-theme-btn" data-theme="theme-android">
+                            <span class="cs-theme-dot" style="background:#10B981;"></span> Android
+                        </button>
+                        <button type="button" class="cs-theme-btn" data-theme="theme-minimal">
+                            <span class="cs-theme-dot" style="background:#4F46E5;"></span> Minimal
+                        </button>
+                        <button type="button" class="cs-theme-btn" data-theme="theme-pastel">
+                            <span class="cs-theme-dot" style="background:#F43F5E;"></span> Pastel
+                        </button>
+                        <button type="button" class="cs-theme-btn" data-theme="theme-teal">
+                            <span class="cs-theme-dot" style="background:#14B8A6;"></span> Teal
+                        </button>
+                        <button type="button" class="cs-theme-btn" data-theme="theme-scientific">
+                            <span class="cs-theme-dot" style="background:#2563EB;"></span> Scientific
+                        </button>
+                        <button type="button" class="cs-theme-btn" id="csCalcResetAll" title="Reset Calculator">
+                            ↺ Reset
+                        </button>
+                    </div>
+
+                    <div class="cs-calc-casing theme-classic" id="mainCalcCasing">
+                        <div class="calc-top-bar">
+                            <span class="calc-model-badge">SC-CM-0000</span>
+                            <label class="calc-code-mode-toggle" for="codeModeToggle">
+                                <span>Code Mode</span>
+                                <input type="checkbox" id="codeModeToggle" class="cs-toggle-checkbox">
+                                <span class="cs-toggle-track"></span>
+                            </label>
+                        </div>
+
+                        <div class="calc-lcd" id="calcLcd">
+                            <div class="cs-screen-expr" id="calcExpression"></div>
+                            <div class="cs-screen-res" id="calcResult">0</div>
+                        </div>
+
+                        <div class="calc-grid-sci">
+                            <button type="button" class="k-btn k-sci" data-action="fn" data-val="sin">sin</button>
+                            <button type="button" class="k-btn k-sci" data-action="fn" data-val="cos">cos</button>
+                            <button type="button" class="k-btn k-sci" data-action="fn" data-val="tan">tan</button>
+                            <button type="button" class="k-btn k-sci" data-action="fn" data-val="log">log</button>
+                            <button type="button" class="k-btn k-sci" data-action="fn" data-val="ln">ln</button>
+
+                            <button type="button" class="k-btn k-sci" data-action="fn" data-val="sqr">x²</button>
+                            <button type="button" class="k-btn k-sci" data-action="fn" data-val="cube">x³</button>
+                            <button type="button" class="k-btn k-sci" data-action="fn" data-val="sqrt">√</button>
+                            <button type="button" class="k-btn k-sci" data-action="const" data-val="pi">π</button>
+                            <button type="button" class="k-btn k-sci" data-action="const" data-val="e">e</button>
+                        </div>
+
+                        <div class="calc-grid-main">
+                            <button type="button" class="k-btn k-ac" data-action="clear">AC</button>
+                            <button type="button" class="k-btn k-del" data-action="backspace">&#9003;</button>
+                            <button type="button" class="k-btn k-num" data-action="paren" data-val="(">(</button>
+                            <button type="button" class="k-btn k-num" data-action="paren" data-val=")">)</button>
+                            <button type="button" class="k-btn k-op" data-action="percent">%</button>
+
+                            <button type="button" class="k-btn k-num" data-action="digit" data-val="7">7</button>
+                            <button type="button" class="k-btn k-num" data-action="digit" data-val="8">8</button>
+                            <button type="button" class="k-btn k-num" data-action="digit" data-val="9">9</button>
+                            <button type="button" class="k-btn k-op" data-action="op" data-val="÷">&divide;</button>
+                            <button type="button" class="k-btn k-op" data-action="op" data-val="×">&times;</button>
+
+                            <button type="button" class="k-btn k-num" data-action="digit" data-val="4">4</button>
+                            <button type="button" class="k-btn k-num" data-action="digit" data-val="5">5</button>
+                            <button type="button" class="k-btn k-num" data-action="digit" data-val="6">6</button>
+                            <button type="button" class="k-btn k-op" data-action="op" data-val="−">&minus;</button>
+                            <button type="button" class="k-btn k-op" data-action="op" data-val="+">+</button>
+
+                            <button type="button" class="k-btn k-num" data-action="digit" data-val="1">1</button>
+                            <button type="button" class="k-btn k-num" data-action="digit" data-val="2">2</button>
+                            <button type="button" class="k-btn k-num" data-action="digit" data-val="3">3</button>
+                            <button type="button" class="k-btn k-num" data-action="digit" data-val="0">0</button>
+                            <button type="button" class="k-btn k-num" data-action="decimal" data-val=".">.</button>
+
+                            <button type="button" class="k-btn k-eq" data-action="equals">=</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cs-device-badges">
+                <span class="cs-badge-pill">💻 Chromebook Ready</span>
+                <span class="cs-badge-pill">🛡️ Client-Side Execution</span>
+                <span class="cs-badge-pill">🎓 Grades 6-12 &amp; University</span>
+                <span class="cs-badge-pill">📥 No Install Required</span>
+                <span class="cs-badge-pill">⚡ Instant Proof Steps</span>
+                <span class="cs-badge-pill">🔒 Zero Server Tracking</span>
+            </div>
+
+            <details class="cs-accordion-guide">
+                <summary class="cs-guide-summary">
+                    <span>📖 How to Use the Scientific Calculator (Button &amp; Keyboard Reference)</span>
+                </summary>
+                <div class="cs-guide-body">
+                    <p style="font-size: 0.95rem; color: var(--cs-slate-600); margin-top: 10px;">Click any pill button below to load the sample formula straight into the live calculator display above.</p>
+                    <table class="cs-guide-table">
+                        <thead>
+                            <tr>
+                                <th>Buttons</th>
+                                <th>Operation &amp; Usage</th>
+                                <th>Sample Expression</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span class="cs-pill-btn" onclick="feedCalc('sin(30)')">sin</span>
+                                    <span class="cs-pill-btn" onclick="feedCalc('cos(60)')">cos</span>
+                                    <span class="cs-pill-btn" onclick="feedCalc('tan(45)')">tan</span>
+                                </td>
+                                <td>Trigonometric functions (degrees). Example: <code class="cs-code-inline">sin(30) = 0.5</code></td>
+                                <td><code class="cs-code-inline">sin(30)</code>, <code class="cs-code-inline">tan(45)</code></td>
+                            </tr>
+                            <tr>
+                                <td><span class="cs-pill-btn" onclick="feedCalc('log(100)')">log</span></td>
+                                <td>Base-10 logarithm. Example: <code class="cs-code-inline">log(100) = 2</code></td>
+                                <td><code class="cs-code-inline">log(100)</code></td>
+                            </tr>
+                            <tr>
+                                <td><span class="cs-pill-btn" onclick="feedCalc('ln(2.71828)')">ln</span></td>
+                                <td>Natural logarithm (base e). Example: <code class="cs-code-inline">ln(1) = 0</code></td>
+                                <td><code class="cs-code-inline">ln(1)</code></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="cs-pill-btn" onclick="feedCalc('12^2')">x²</span>
+                                    <span class="cs-pill-btn" onclick="feedCalc('4^3')">x³</span>
+                                    <span class="cs-pill-btn" onclick="feedCalc('sqrt(144)')">√</span>
+                                </td>
+                                <td>Squares, cubes, and square roots. Example: <code class="cs-code-inline">√144 = 12</code></td>
+                                <td><code class="cs-code-inline">12^2</code>, <code class="cs-code-inline">sqrt(144)</code></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="cs-pill-btn" onclick="feedCalc('pi')">π</span>
+                                    <span class="cs-pill-btn" onclick="feedCalc('e')">e</span>
+                                </td>
+                                <td>Constants Pi (3.14159...) and Euler's number (2.71828...).</td>
+                                <td><code class="cs-code-inline">pi</code>, <code class="cs-code-inline">e</code></td>
+                            </tr>
+                            <tr>
+                                <td><span class="cs-pill-btn cs-pill-red" onclick="document.querySelector('.k-ac').click()">AC</span></td>
+                                <td>All Clear — resets display and clears current expression buffer.</td>
+                                <td><code class="cs-code-inline">Esc</code> key</td>
+                            </tr>
+                            <tr>
+                                <td><span class="cs-pill-btn cs-pill-orange" onclick="feedCalc('(15+9)*3')">( )</span></td>
+                                <td>Grouping parentheses for accurate PEMDAS order of operations.</td>
+                                <td><code class="cs-code-inline">(15+9)*3</code></td>
+                            </tr>
+                            <tr>
+                                <td><span class="cs-pill-btn" onclick="feedCalc('360*0.18')">%</span></td>
+                                <td>Percentage multiplier for quick tax, tip, and discount checks.</td>
+                                <td><code class="cs-code-inline">360 * 0.18</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+
+            <!-- RULED SCRATCHPAD -->
+            <div class="cs-scratchpad-card" id="scratchpad">
+                <div class="cs-scratchpad-header">
+                    <div class="cs-scratchpad-title">
+                        <span>✏️ Ruled Scratch Notes</span>
+                        <span style="font-size:0.75rem; background:#FEF08A; color:#854D0E; padding:3px 8px; border-radius:12px; font-weight:700;">AUTOSAVED</span>
+                    </div>
+                    <div class="cs-scratchpad-toolbar">
+                        <button type="button" class="cs-tool-btn cs-tool-btn-primary" id="spInsertAns" title="Insert Calculator Answer">= Insert Answer</button>
+                        <button type="button" class="cs-tool-btn" id="spUndo" title="Undo">⤺ Undo</button>
+                        <button type="button" class="cs-tool-btn" id="spRedo" title="Redo">⤻ Redo</button>
+                        <button type="button" class="cs-tool-btn" id="spCopy" title="Copy to Clipboard">❐ Copy</button>
+                        <button type="button" class="cs-tool-btn" id="spDownload" title="Download Text File">📥 .txt</button>
+                        <button type="button" class="cs-tool-btn" id="spPrint" title="Print Notes">🖨️ Print</button>
+                        <button type="button" class="cs-tool-btn" id="spClear" title="Clear Notes">🗑️ Clear</button>
+                    </div>
+                </div>
+                <div class="cs-notebook-container">
+                    <textarea class="cs-notebook-textarea" id="csNotebookText" placeholder="Write intermediate quadratic steps, loan figures, or geometry working here..."></textarea>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. DEDICATED INTERACTIVE SOLVERS -->
+    <section class="cs-section" style="background:#FFFFFF; border-bottom:1px solid var(--cs-slate-200);">
+        <div class="cs-container">
+            <div class="cs-section-header">
+                <span class="cs-section-badge">⚡ Specialized Calculators</span>
+                <h2 class="cs-section-title">Interactive Algebra, Finance &amp; Geometry Solvers</h2>
+                <p class="cs-section-sub">Each dedicated SolveCalc tool shows intermediate formulas, checks edge cases (zero/negative inputs), and computes instantly in your browser.</p>
+            </div>
+            <div class="cs-topics-grid">
+                <a href="/quadratic-equation-solver/" class="cs-topic-card">
+                    <div class="cs-topic-icon">x²</div>
+                    <h3>Quadratic Equation Solver</h3>
+                    <p>Compute discriminant &Delta; = b² &minus; 4ac, real or complex conjugate roots, and parabola vertex coordinates step by step.</p>
+                </a>
+                <a href="/loan-emi-mortgage-calculator/" class="cs-topic-card">
+                    <div class="cs-topic-icon">🏦</div>
+                    <h3>Loan &amp; Mortgage EMI</h3>
+                    <p>Calculate exact monthly payment, total interest paid, principal-to-interest split, and 0% APR handling for home or auto loans.</p>
+                </a>
+                <a href="/compound-interest-apy-calculator/" class="cs-topic-card">
+                    <div class="cs-topic-icon">📈</div>
+                    <h3>Compound Interest &amp; APY</h3>
+                    <p>Model annual, quarterly, monthly, or daily compounding with effective APY yield and Rule of 72 doubling estimates.</p>
+                </a>
+                <a href="/linear-system-solver/" class="cs-topic-card">
+                    <div class="cs-topic-icon">⚖️</div>
+                    <h3>2×2 Linear System Solver</h3>
+                    <p>Solve simultaneous equations a₁x + b₁y = c₁ and a₂x + b₂y = c₂ with checks for unique, zero, or infinitely many solutions.</p>
+                </a>
+                <a href="/geometry-area-volume-calculator/" class="cs-topic-card">
+                    <div class="cs-topic-icon">📐</div>
+                    <h3>Geometry Area &amp; Volume</h3>
+                    <p>Find exact area, perimeter, surface area, and volume for circles, triangles, rectangles, cylinders, and spheres.</p>
+                </a>
+                <a href="https://solvecalc.site/tools/" class="cs-topic-card">
+                    <div class="cs-topic-icon">🧰</div>
+                    <h3>All 46 Tools on solvecalc.site</h3>
+                    <p>Open the full SolveCalc platform for fractions, standard deviation, eigenvalues, break-even pricing, and printable cheat sheets.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. DEEP STUDY GUIDES & BLOG ARTICLES -->
+    <section class="cs-section">
+        <div class="cs-container">
+            <div class="cs-section-header">
+                <span class="cs-section-badge">📚 In-Depth Tutorials</span>
+                <h2 class="cs-section-title">Step-by-Step Math &amp; Finance Study Guides</h2>
+                <p class="cs-section-sub">Plain-English formula breakdowns, worked proofs, comparison tables, and common homework mistakes to avoid.</p>
+            </div>
+            <div class="cs-blog-grid">
+                <a href="/blog/quadratic-formula-discriminant-complete-guide/" class="cs-blog-card">
+                    <div>
+                        <span class="cs-blog-pill">Algebra &bull; 8 min read</span>
+                        <h3>How to Solve Quadratic Equations Using the Discriminant</h3>
+                        <p>Learn why &Delta; = b² &minus; 4ac predicts 2 real roots, 1 repeated root, or 2 complex roots with worked examples.</p>
+                    </div>
+                    <span class="cs-blog-readmore">Read Complete Guide →</span>
+                </a>
+                <a href="/blog/compound-interest-vs-simple-interest-apy-guide/" class="cs-blog-card">
+                    <div>
+                        <span class="cs-blog-pill">Finance &bull; 8 min read</span>
+                        <h3>Compound vs Simple Interest: APY Formula &amp; Rule of 72</h3>
+                        <p>Compare exponential compounding frequencies with simple linear interest across a 10-year savings comparison table.</p>
+                    </div>
+                    <span class="cs-blog-readmore">Read Complete Guide →</span>
+                </a>
+                <a href="/blog/amortization-loan-emi-formula-explained/" class="cs-blog-card">
+                    <div>
+                        <span class="cs-blog-pill">Loans &amp; Debt &bull; 8 min read</span>
+                        <h3>How Loan Amortization &amp; Monthly EMI Payments Work</h3>
+                        <p>See how fixed monthly payments split between interest and principal month by month — plus how extra payments save thousands.</p>
+                    </div>
+                    <span class="cs-blog-readmore">Read Complete Guide →</span>
+                </a>
+                <a href="/blog/linear-equations-zero-one-infinite-solutions/" class="cs-blog-card">
+                    <div>
+                        <span class="cs-blog-pill">Linear Systems &bull; 7 min read</span>
+                        <h3>One, Zero &amp; Infinitely Many Solutions Explained</h3>
+                        <p>Master intersecting, parallel, and coincident lines mathematically using slopes, ratios, and determinant D = a₁b₂ &minus; a₂b₁.</p>
+                    </div>
+                    <span class="cs-blog-readmore">Read Complete Guide →</span>
+                </a>
+                <a href="/blog/gross-profit-margin-markup-gst-pricing/" class="cs-blog-card">
+                    <div>
+                        <span class="cs-blog-pill">Business Pricing &bull; 8 min read</span>
+                        <h3>Gross Margin vs Markup &amp; Removing Sales Tax / GST</h3>
+                        <p>Avoid the costly pricing error of confusing markup over cost with gross margin on revenue, plus exact tax-inclusive extraction.</p>
+                    </div>
+                    <span class="cs-blog-readmore">Read Complete Guide →</span>
+                </a>
+                <a href="/blog/geometry-area-perimeter-volume-cheat-sheet/" class="cs-blog-card">
+                    <div>
+                        <span class="cs-blog-pill">Geometry &bull; 7 min read</span>
+                        <h3>2D Area, Perimeter &amp; 3D Volume Formula Cheat Sheet</h3>
+                        <p>Keep every circle, triangle, trapezoid, cylinder, cone, and sphere formula handy with unit checks and real measurement examples.</p>
+                    </div>
+                    <span class="cs-blog-readmore">Read Complete Guide →</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. MASTER FORMULA QUICK REFERENCE TABLE -->
+    <section class="cs-section" style="background:#FFFFFF; border-top:1px solid var(--cs-slate-200); border-bottom:1px solid var(--cs-slate-200);">
+        <div class="cs-container" style="max-width:980px;">
+            <div class="cs-section-header">
+                <span class="cs-section-badge">📋 Formula Reference</span>
+                <h2 class="cs-section-title">Essential Algebra, Finance &amp; Geometry Formulas</h2>
+                <p class="cs-section-sub">Verify homework and business spreadsheet formulas at a glance with clear variable definitions.</p>
+            </div>
+            <div class="cs-table-wrap">
+                <table class="cs-data-table">
+                    <thead>
+                        <tr>
+                            <th>Topic / Solver</th>
+                            <th>Governing Mathematical Formula</th>
+                            <th>Key Variables &amp; Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong><a href="/quadratic-equation-solver/">Quadratic Formula</a></strong></td>
+                            <td><code>x = (&minus;b &plusmn; &radic;(b² &minus; 4ac)) / (2a)</code></td>
+                            <td>Requires <code>a &ne; 0</code>. Discriminant <code>&Delta; = b² &minus; 4ac</code> controls root type.</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="/linear-system-solver/">2×2 Linear System</a></strong></td>
+                            <td><code>x = (c₁b₂ &minus; c₂b₁) / D, y = (a₁c₂ &minus; a₂c₁) / D</code></td>
+                            <td>Determinant <code>D = a₁b₂ &minus; a₂b₁</code>. If <code>D = 0</code>, check parallel vs coincident.</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="/compound-interest-apy-calculator/">Compound Interest</a></strong></td>
+                            <td><code>A = P(1 + r/n)<sup>nt</sup></code></td>
+                            <td><code>P</code> = principal, <code>r</code> = decimal APR, <code>n</code> = compounds/year, <code>t</code> = years.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Effective Annual Yield</strong></td>
+                            <td><code>APY = (1 + r/n)<sup>n</sup> &minus; 1</code></td>
+                            <td>True annual return accounting for intra-year compounding frequency.</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="/loan-emi-mortgage-calculator/">Monthly Loan EMI</a></strong></td>
+                            <td><code>M = P &middot; i(1+i)<sup>N</sup> / ((1+i)<sup>N</sup> &minus; 1)</code></td>
+                            <td><code>i = APR / 12</code> monthly rate, <code>N = years &times; 12</code> payments.</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="/blog/gross-profit-margin-markup-gst-pricing/">Gross Margin vs Markup</a></strong></td>
+                            <td><code>Margin = (R &minus; C)/R</code> &bull; <code>Markup = (R &minus; C)/C</code></td>
+                            <td>Margin is bounded under 100%; markup over cost can exceed 100%.</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="/geometry-area-volume-calculator/">Circle &amp; Cylinder</a></strong></td>
+                            <td><code>A<sub>circle</sub> = &pi;r²</code> &bull; <code>V<sub>cyl</sub> = &pi;r²h</code></td>
+                            <td><code>r</code> = radius, <code>h</code> = perpendicular height; keep linear units consistent.</td>
+                        </tr>
+                        <tr>
+                            <td><strong><a href="/geometry-area-volume-calculator/">Sphere Volume &amp; Surface</a></strong></td>
+                            <td><code>V = (4/3)&pi;r³</code> &bull; <code>SA = 4&pi;r²</code></td>
+                            <td>Doubling radius increases surface area by 4× and volume by 8×.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. WORKED STEP-BY-STEP EXAMPLES -->
+    <section class="cs-section">
+        <div class="cs-container">
+            <div class="cs-section-header">
+                <span class="cs-section-badge">🪜 Worked Examples</span>
+                <h2 class="cs-section-title">Practice Problems With Live Calculator Loading</h2>
+                <p class="cs-section-sub">Click "Load into Calculator" on any example to test the exact arithmetic on the scientific keypad above.</p>
+            </div>
+            <div class="cs-examples-grid">
+                <div class="cs-example-card">
+                    <h3>1. Quadratic Discriminant Check</h3>
+                    <p style="font-size:0.9rem; color:var(--cs-slate-600);"><strong>Problem:</strong> Compute <code>b² &minus; 4ac</code> for <code>2x² &minus; 7x + 3 = 0</code>.</p>
+                    <div class="cs-example-codebox">(&minus;7)² &minus; 4(2)(3) = 49 &minus; 24 = <strong>25</strong> (&radic;25 = 5)</div>
+                    <button type="button" class="cs-load-calc-btn" onclick="feedCalc('(49)-(4*2*3)')">⚡ Load into Calculator</button>
+                </div>
+                <div class="cs-example-card">
+                    <h3>2. Compound Growth After 5 Years</h3>
+                    <p style="font-size:0.9rem; color:var(--cs-slate-600);"><strong>Problem:</strong> $5,000 at 6% compounded annually for 5 years.</p>
+                    <div class="cs-example-codebox">5000 &times; (1.06)^5 = <strong>$6,691.13</strong> (+$1,691.13 gain)</div>
+                    <button type="button" class="cs-load-calc-btn" onclick="feedCalc('5000*(1.06^5)')">⚡ Load into Calculator</button>
+                </div>
+                <div class="cs-example-card">
+                    <h3>3. Retail Margin vs Markup</h3>
+                    <p style="font-size:0.9rem; color:var(--cs-slate-600);"><strong>Problem:</strong> Item costs $40 and sells for $60.</p>
+                    <div class="cs-example-codebox">Profit = $20 &rarr; Margin = 20/60 = <strong>33.33%</strong> | Markup = <strong>50%</strong></div>
+                    <button type="button" class="cs-load-calc-btn" onclick="feedCalc('(60-40)/60*100')">⚡ Load into Calculator</button>
+                </div>
+                <div class="cs-example-card">
+                    <h3>4. Removing 10% Tax / GST</h3>
+                    <p style="font-size:0.9rem; color:var(--cs-slate-600);"><strong>Problem:</strong> Tax-inclusive invoice is $220 (10% GST). Find net price.</p>
+                    <div class="cs-example-codebox">Correct: 220 &divide; 1.10 = <strong>$200</strong> (Never subtract 10% directly!)</div>
+                    <button type="button" class="cs-load-calc-btn" onclick="feedCalc('220/1.1')">⚡ Load into Calculator</button>
+                </div>
+                <div class="cs-example-card">
+                    <h3>5. Cylinder Storage Tank Volume</h3>
+                    <p style="font-size:0.9rem; color:var(--cs-slate-600);"><strong>Problem:</strong> Radius <code>r = 3 m</code>, height <code>h = 10 m</code>.</p>
+                    <div class="cs-example-codebox">V = &pi; &times; 3² &times; 10 = 90&pi; &approx; <strong>282.7433 m³</strong></div>
+                    <button type="button" class="cs-load-calc-btn" onclick="feedCalc('pi*9*10')">⚡ Load into Calculator</button>
+                </div>
+                <div class="cs-example-card">
+                    <h3>6. Right Triangle Hypotenuse</h3>
+                    <p style="font-size:0.9rem; color:var(--cs-slate-600);"><strong>Problem:</strong> Legs <code>a = 9</code> and <code>b = 12</code>. Find <code>c</code>.</p>
+                    <div class="cs-example-codebox">c = &radic;(9² + 12²) = &radic;(81 + 144) = &radic;225 = <strong>15</strong></div>
+                    <button type="button" class="cs-load-calc-btn" onclick="feedCalc('sqrt(81+144)')">⚡ Load into Calculator</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. EDITORIAL OVERVIEW + COMPARISON MATRIX -->
+    <section class="cs-section" style="background:#FFFFFF; border-top:1px solid var(--cs-slate-200);">
+        <div class="cs-container" style="max-width:960px;">
+            <div class="cs-snippet-box" style="display:flex; gap:24px; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+                <div style="flex:1; min-width:260px;">
+                    <h2 style="margin:0 0 10px; font-size:1.45rem;">What Is SolveCalc (sovecalcnet.github.io)?</h2>
+                    <p style="margin:0; font-size:1rem; line-height:1.7; color:var(--cs-slate-700);">
+                        <strong>SolveCalc</strong> is a privacy-first online mathematical and financial suite designed for students, parents, teachers, and small businesses. Hosted fast on GitHub Pages with offline scratchpad support and zero subscription paywalls, this Algebra, Finance &amp; Geometry hub complements our complete 46-tool web suite at <a href="https://solvecalc.site/" style="color:var(--cs-primary); font-weight:700;">solvecalc.site</a>.
+                    </p>
+                </div>
+                <div style="flex:0 0 auto; margin:0 auto;">
+                    <img src="/assets/calculator-preview.jpg" alt="SolveCalc Online Scientific Calculator and Math Suite Preview" width="165" height="165" style="width:165px; height:165px; object-fit:cover; border-radius:16px; border:2px solid #A7F3D0; box-shadow:0 8px 20px rgba(16,185,129,0.16); display:block;" loading="lazy">
+                </div>
+            </div>
+
+            <div class="cs-matrix-card" style="margin-top:28px;">
+                <table class="cs-matrix-table">
+                    <thead>
+                        <tr>
+                            <th>Capability</th>
+                            <th class="col-calcsolver">SolveCalc</th>
+                            <th>Paywalled Math Apps</th>
+                            <th>Basic Phone Calculator</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Step-by-Step Formula Derivations</strong></td>
+                            <td class="col-calcsolver">✅ Free &amp; Unblurred</td>
+                            <td>❌ Monthly Subscription</td>
+                            <td>❌ Final Digit Only</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Quadratic, 2×2 Systems &amp; Loan EMI</strong></td>
+                            <td class="col-calcsolver">✅ Built-In Dedicated Tools</td>
+                            <td>⚠️ Limited Free Attempts</td>
+                            <td>❌ Manual Only</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ruled Scratchpad + PDF Export</strong></td>
+                            <td class="col-calcsolver">✅ Autosaved Locally</td>
+                            <td>❌ Paid Account Needed</td>
+                            <td>❌ Not Included</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Privacy &amp; Classroom Chromebooks</strong></td>
+                            <td class="col-calcsolver">✅ 100% Client-Side JS</td>
+                            <td>⚠️ Cloud Telemetry</td>
+                            <td>✅ Offline Only</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FAQ ACCORDION -->
+    <section id="faq" class="cs-section">
+        <div class="cs-container">
+            <div class="cs-section-header">
+                <span class="cs-section-badge">Common Questions</span>
+                <h2 class="cs-section-title">Frequently Asked Questions</h2>
+                <p class="cs-section-sub">Everything students and professionals ask before using SolveCalc tools.</p>
+            </div>
+            <div class="cs-faq-wrapper">
+                <details class="cs-faq-item" open>
+                    <summary class="cs-faq-summary">What is SolveCalc?</summary>
+                    <div class="cs-faq-body">
+                        <strong>SolveCalc</strong> is a free, browser-based scientific calculator and mathematical reference hub featuring step-by-step solvers for quadratic equations, 2×2 linear systems, monthly loan amortization, compound interest APY, and 2D/3D geometry formulas, connected with the main 46-tool suite at <a href="https://solvecalc.site/">solvecalc.site</a>.
+                    </div>
+                </details>
+                <details class="cs-faq-item">
+                    <summary class="cs-faq-summary">How does the Code Mode switch on the calculator work?</summary>
+                    <div class="cs-faq-body">
+                        Switching <strong>Code Mode ON</strong> above the scientific keypad redirects you straight to our full 46-tool portal at <a href="https://solvecalc.site/">solvecalc.site</a>, while all calculators, scratch notes, and study guides here stay open with zero registration.
+                    </div>
+                </details>
+                <details class="cs-faq-item">
+                    <summary class="cs-faq-summary">How does the Quadratic Solver handle negative discriminants?</summary>
+                    <div class="cs-faq-body">
+                        When <code>b² &minus; 4ac</code> is less than zero, the <a href="/quadratic-equation-solver/">Quadratic Equation Solver</a> automatically detects the negative discriminant and outputs exact complex conjugate roots in <code>a + bi</code> and <code>a &minus; bi</code> form along with vertex coordinates.
+                    </div>
+                </details>
+                <details class="cs-faq-item">
+                    <summary class="cs-faq-summary">Does the Loan EMI Calculator work for 0% interest promotional loans?</summary>
+                    <div class="cs-faq-body">
+                        Yes. If the annual interest rate is <code>0%</code>, the <a href="/loan-emi-mortgage-calculator/">Loan &amp; Mortgage EMI Calculator</a> avoids division by zero and cleanly divides total loan principal by the total number of monthly payments.
+                    </div>
+                </details>
+                <details class="cs-faq-item">
+                    <summary class="cs-faq-summary">Are my numbers or scratchpad notes sent to a server?</summary>
+                    <div class="cs-faq-body">
+                        No. Every formula executes locally inside your browser using JavaScript. Scratchpad text and selected themes stay strictly in your device <code>localStorage</code>.
+                    </div>
+                </details>
+                <details class="cs-faq-item">
+                    <summary class="cs-faq-summary">Can I export or print my scratch notes for homework?</summary>
+                    <div class="cs-faq-body">
+                        Yes. Use the Ruled Scratch Notes toolbar below the keypad to insert answers in one click, download a <code>.txt</code> file, or print/save a clean A4 PDF proof sheet.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="cs-site-footer">
+    <div class="cs-footer-inner">
+        <div>
+            <h4>SolveCalc</h4>
+            <p style="font-size:0.9rem; line-height:1.65; margin:0;">Free browser-based algebra, geometry, and finance calculators running locally with zero sign-up or server tracking.</p>
+        </div>
+        <div>
+            <h4>Calculators &amp; Guides</h4>
+            <ul>
+                <li><a href="/quadratic-equation-solver/">Quadratic Equation Solver</a></li>
+                <li><a href="/loan-emi-mortgage-calculator/">Loan &amp; Mortgage EMI</a></li>
+                <li><a href="/compound-interest-apy-calculator/">Compound Interest &amp; APY</a></li>
+                <li><a href="/linear-system-solver/">2×2 Linear System Solver</a></li>
+                <li><a href="/geometry-area-volume-calculator/">Geometry Area &amp; Volume</a></li>
+                <li><a href="/blog/">Math &amp; Finance Blog (6)</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Full Suite &amp; Support</h4>
+            <ul>
+                <li><a href="/">Scientific Calculator</a></li>
+                <li><a href="/about/">About &amp; Privacy</a></li>
+                <li><a href="https://solvecalc.site/">SolveCalc Main Hub (solvecalc.site)</a></li>
+                <li><a href="mailto:team@solvecalc.site">team@solvecalc.site</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="cs-footer-bottom">
+        <span>&copy; 2026 SolveCalc. Client-Side Educational Computing.</span>
+        <span>100% Free &bull; Zero Tracking &bull; No Ads</span>
+    </div>
+</footer>
+
+<script src="/assets/hero-calc.js"></script>
+</body>
+</html>

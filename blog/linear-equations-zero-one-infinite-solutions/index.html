@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear Equations: One, Zero &amp; Infinitely Many Solutions | SolveCalc</title>
+<meta name="description" content="Master single linear equations and 2x2 systems on SolveCalc. Learn exact algebraic criteria for unique, zero (parallel), and infinitely many (coincident) solutions with Cramer's rule.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://sovecalcnet.github.io/blog/linear-equations-zero-one-infinite-solutions/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SolveCalc">
+<meta property="og:url" content="https://sovecalcnet.github.io/blog/linear-equations-zero-one-infinite-solutions/">
+<meta property="og:title" content="Linear Equations: One, Zero &amp; Infinitely Many Solutions | SolveCalc">
+<meta property="og:description" content="How to tell intersecting, parallel, and overlapping linear equations apart using slopes, ratios, and determinants.">
+<meta property="og:image" content="https://sovecalcnet.github.io/assets/calculator-preview.jpg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#10B981">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+try { if (localStorage.getItem('cs_ui_dark_mode') === '1') document.documentElement.classList.add('dark-theme'); } catch(e) {}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Systems of Linear Equations: Unique, Zero & Infinitely Many Solutions",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": { "@type": "Organization", "name": "SolveCalc", "url": "https://sovecalcnet.github.io/" },
+      "publisher": { "@type": "Organization", "name": "SolveCalc", "url": "https://solvecalc.site/" },
+      "mainEntityOfPage": "https://sovecalcnet.github.io/blog/linear-equations-zero-one-infinite-solutions/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sovecalcnet.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://sovecalcnet.github.io/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "Linear Systems Solution Count", "item": "https://sovecalcnet.github.io/blog/linear-equations-zero-one-infinite-solutions/" }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<header class="cs-site-header">
+    <div class="cs-header-inner">
+        <a href="/" class="cs-brand-link" aria-label="SolveCalc Home"><span class="cs-brand-badge">fx</span><span>SolveCalc</span></a>
+        <nav class="cs-nav" aria-label="Main navigation">
+            <a href="/">Home</a><a href="/quadratic-equation-solver/">Quadratics</a><a href="/loan-emi-mortgage-calculator/">Loans &amp; EMI</a><a href="/compound-interest-apy-calculator/">Compound Interest</a><a href="/linear-system-solver/">Systems</a><a href="/geometry-area-volume-calculator/">Geometry</a><a href="/blog/">Blog</a><a href="/about/">About</a>
+            <button type="button" id="csThemeToggle" class="cs-theme-toggle-btn" aria-label="Toggle dark mode">🌙 Dark</button>
+        </nav>
+    </div>
+</header>
+
+<main>
+  <section class="cs-tool-page-hero">
+    <div class="cs-breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; Linear Systems: 0, 1 &amp; Infinite Solutions</div>
+    <div class="cs-container" style="max-width:900px;">
+      <span class="cs-blog-pill">Linear Algebra Guide &bull; Updated December 2026</span>
+      <h1 class="cs-hero-title" style="font-size:2.15rem; margin:6px 0 10px;">Systems of Linear Equations: Unique, Zero &amp; Infinitely Many Solutions Explained</h1>
+      <p class="cs-section-sub" style="margin:0;">Learn the exact mathematical test for parallel vs overlapping lines and solve 2×2 systems cleanly via substitution, elimination, and determinants.</p>
+    </div>
+  </section>
+
+  <article class="cs-article-shell" style="margin-top:28px;">
+    <div class="cs-article-box">
+      <div class="cs-verdict-banner">
+        <strong>Summary Rule:</strong> Two lines in a plane can only intersect once (<strong>1 unique solution</strong>), run parallel forever (<strong>0 solutions</strong>), or sit directly on top of each other (<strong>infinitely many solutions</strong>). Verify any pair of equations instantly in the <a href="/linear-system-solver/">SolveCalc 2×2 Linear System Solver</a>.
+      </div>
+
+      <h2>1. Coefficient Ratio &amp; Determinant Classification Table</h2>
+      <p>Given two equations <code>a₁x + b₁y = c₁</code> and <code>a₂x + b₂y = c₂</code>, compute determinant <code>D = a₁b₂ &minus; a₂b₁</code> (when non-zero coefficients allow ratios, compare <code>a₁/a₂</code>, <code>b₁/b₂</code>, and <code>c₁/c₂</code>):</p>
+      <div class="cs-table-wrap">
+        <table class="cs-data-table">
+          <thead><tr><th>Solution Outcome</th><th>Algebraic Condition</th><th>Sample System</th><th>Graph Visual</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1 Unique Solution</strong></td><td><code>D &ne; 0</code> (different slopes)</td><td><code>2x + 3y = 12</code> &amp; <code>x &minus; y = 1</code></td><td>Lines cross at <code>(3, 2)</code></td></tr>
+            <tr><td><strong>0 Solutions (Parallel)</strong></td><td><code>D = 0</code>, <code>c₁/c₂</code> differs</td><td><code>2x + 4y = 10</code> &amp; <code>x + 2y = 9</code></td><td>Parallel rails, never intersect</td></tr>
+            <tr><td><strong>Infinitely Many</strong></td><td><code>D = 0</code> and <code>Dx = Dy = 0</code></td><td><code>2x + 4y = 10</code> &amp; <code>x + 2y = 5</code></td><td>Coincident identical lines</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Worked Proof: Solving by Elimination (2x + 3y = 12 and x &minus; y = 1)</h2>
+      <ol>
+        <li><strong>Align coefficients for elimination:</strong> Multiply equation 2 by <code>3</code> so the <code>y</code> terms become opposites: <code>3x &minus; 3y = 3</code>.</li>
+        <li><strong>Add the scaled equation to equation 1:</strong> <code>(2x + 3y) + (3x &minus; 3y) = 12 + 3 &rArr; 5x = 15</code>.</li>
+        <li><strong>Isolate x:</strong> Divide both sides by 5 to find <code>x = 3</code>.</li>
+        <li><strong>Back-substitute into <code>x &minus; y = 1</code>:</strong> <code>3 &minus; y = 1 &rArr; y = 2</code>.</li>
+        <li><strong>Verify in both original equations:</strong> <code>2(3) + 3(2) = 12</code> ✓ and <code>3 &minus; 2 = 1</code> ✓.</li>
+      </ol>
+
+      <h2>3. Single-Variable Linear Equations (ax + b = c)</h2>
+      <p>The same three outcomes apply in one variable when simplified to <code>ax = d</code>: if <code>a &ne; 0</code> there is one solution <code>x = d/a</code>; if <code>a = 0</code> and <code>d &ne; 0</code> (like <code>0x = 5</code>) there are zero solutions; if <code>0x = 0</code> then every real number <code>x</code> is a solution.</p>
+
+      <div class="cs-related-bar">
+        <strong>Practice Live:</strong> Test intersecting and parallel systems in the <a href="/linear-system-solver/">2×2 Linear System Solver</a>, review quadratics in our <a href="/blog/quadratic-formula-discriminant-complete-guide/">Quadratic Discriminant Guide</a>, or visit <a href="https://solvecalc.site/linear-equations-calculator/">solvecalc.site/linear-equations-calculator/</a>.
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="cs-site-footer">
+    <div class="cs-footer-inner">
+        <div><h4>SolveCalc</h4><p style="font-size:0.9rem; line-height:1.65; margin:0;">Free browser-based algebra, geometry, and finance calculators running locally with zero sign-up or server tracking.</p></div>
+        <div><h4>Calculators &amp; Guides</h4><ul><li><a href="/quadratic-equation-solver/">Quadratic Equation Solver</a></li><li><a href="/loan-emi-mortgage-calculator/">Loan &amp; Mortgage EMI</a></li><li><a href="/compound-interest-apy-calculator/">Compound Interest &amp; APY</a></li><li><a href="/linear-system-solver/">2×2 Linear System Solver</a></li><li><a href="/geometry-area-volume-calculator/">Geometry Area &amp; Volume</a></li><li><a href="/blog/">Math &amp; Finance Blog (6)</a></li></ul></div>
+        <div><h4>Full Suite &amp; Support</h4><ul><li><a href="/">Scientific Calculator</a></li><li><a href="/about/">About &amp; Privacy</a></li><li><a href="https://solvecalc.site/">SolveCalc Main Hub (solvecalc.site)</a></li><li><a href="mailto:team@solvecalc.site">team@solvecalc.site</a></li></ul></div>
+    </div>
+    <div class="cs-footer-bottom"><span>&copy; 2026 SolveCalc. Client-Side Educational Computing.</span><span>100% Free &bull; Zero Tracking &bull; No Ads</span></div>
+</footer>
+<script src="/assets/hero-calc.js"></script>
+</body>
+</html>

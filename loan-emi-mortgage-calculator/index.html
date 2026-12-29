@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan &amp; Mortgage EMI Calculator (Amortization Proof) | SolveCalc</title>
+<meta name="description" content="Calculate monthly loan EMI, total interest paid, principal percentage, and 0% APR payments on SolveCalc for home mortgages, auto loans, and student loans.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://sovecalcnet.github.io/loan-emi-mortgage-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolveCalc">
+<meta property="og:url" content="https://sovecalcnet.github.io/loan-emi-mortgage-calculator/">
+<meta property="og:title" content="Loan &amp; Mortgage EMI Calculator (Amortization Proof) | SolveCalc">
+<meta property="og:description" content="Calculate monthly loan EMI, total repayment, and total interest step by step directly in your browser.">
+<meta property="og:image" content="https://sovecalcnet.github.io/assets/calculator-preview.jpg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#10B981">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+try { if (localStorage.getItem('cs_ui_dark_mode') === '1') document.documentElement.classList.add('dark-theme'); } catch(e) {}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "SolveCalc Loan & Mortgage EMI Calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "url": "https://sovecalcnet.github.io/loan-emi-mortgage-calculator/",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sovecalcnet.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Loan & Mortgage EMI Calculator", "item": "https://sovecalcnet.github.io/loan-emi-mortgage-calculator/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "How is a fixed monthly loan EMI calculated?", "acceptedAnswer": { "@type": "Answer", "text": "Fixed monthly EMI uses M = P * i * (1+i)^N / ((1+i)^N - 1), where P is principal, i = APR/12/100 is monthly rate, and N = years * 12." } },
+        { "@type": "Question", "name": "Why is early loan payment mostly interest?", "acceptedAnswer": { "@type": "Answer", "text": "Interest each month is calculated on the remaining principal balance. In Year 1, principal is highest, so interest consumes a larger share of the fixed payment." } }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<header class="cs-site-header">
+    <div class="cs-header-inner">
+        <a href="/" class="cs-brand-link" aria-label="SolveCalc Home">
+            <span class="cs-brand-badge">fx</span>
+            <span>SolveCalc</span>
+        </a>
+        <nav class="cs-nav" aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/quadratic-equation-solver/">Quadratics</a>
+            <a href="/loan-emi-mortgage-calculator/">Loans &amp; EMI</a>
+            <a href="/compound-interest-apy-calculator/">Compound Interest</a>
+            <a href="/linear-system-solver/">Systems</a>
+            <a href="/geometry-area-volume-calculator/">Geometry</a>
+            <a href="/blog/">Blog</a>
+            <a href="/about/">About</a>
+            <button type="button" id="csThemeToggle" class="cs-theme-toggle-btn" aria-label="Toggle dark mode">🌙 Dark</button>
+        </nav>
+    </div>
+</header>
+
+<main>
+  <section class="cs-tool-page-hero">
+    <div class="cs-breadcrumb"><a href="/">Home</a> &rsaquo; Loan &amp; Mortgage EMI Calculator</div>
+    <div class="cs-container" style="max-width:940px;">
+      <h1 class="cs-hero-title" style="font-size:2.1rem; margin:0 0 8px;">Loan &amp; Mortgage EMI Calculator</h1>
+      <p class="cs-section-sub" style="margin:0;">Estimate fixed monthly payments, total lifetime interest cost, and Year 1 first-month interest vs principal split.</p>
+    </div>
+  </section>
+
+  <div class="cs-tool-card-shell">
+    <div class="cs-form-grid">
+      <div class="cs-field">
+        <label for="lp">Loan Amount ($)</label>
+        <input type="number" id="lp" step="any" min="1" value="250000">
+      </div>
+      <div class="cs-field">
+        <label for="lr">Annual Interest Rate (% APR)</label>
+        <input type="number" id="lr" step="any" min="0" value="6.5">
+      </div>
+      <div class="cs-field">
+        <label for="ly">Loan Term (Years)</label>
+        <input type="number" id="ly" step="any" min="0.5" value="30">
+      </div>
+    </div>
+    <div class="cs-btn-row">
+      <button type="button" class="cs-btn-calc" id="lCalcBtn">Calculate Monthly EMI</button>
+      <button type="button" class="cs-btn-sec" onclick="setLoan(35000,5.9,5)">Auto Loan ($35k, 5yr)</button>
+      <button type="button" class="cs-btn-sec" onclick="setLoan(300000,6.25,15)">15-Yr Mortgage</button>
+      <button type="button" class="cs-btn-sec" onclick="setLoan(12000,0,2)">0% Promo Loan</button>
+      <button type="button" class="cs-btn-sec" id="lResetBtn">Reset</button>
+    </div>
+    <div id="lOut" class="cs-result-panel"></div>
+  </div>
+
+  <section class="cs-article-shell">
+    <div class="cs-article-box">
+      <h2>Understanding Monthly Loan Amortization</h2>
+      <p>Every standard fixed-rate mortgage, auto loan, or personal installment loan charges interest strictly on the unpaid remaining balance. SolveCalc computes the constant monthly payment required so the balance reaches exactly zero at the end of month <code>N</code>.</p>
+      <div class="cs-formula-banner">M = P &times; [i(1 + i)<sup>N</sup>] / [(1 + i)<sup>N</sup> &minus; 1] &nbsp;&bull;&nbsp; 0% APR: M = P / N</div>
+      <p>Here <code>P</code> is principal borrowed, <code>i = (APR / 100) / 12</code> is the monthly periodic rate, and <code>N = Years &times; 12</code> is the total payment count.</p>
+
+      <h2>15-Year vs 30-Year Mortgage Cost Comparison ($250,000 at 6.5% APR)</h2>
+      <div class="cs-table-wrap">
+        <table class="cs-data-table">
+          <thead><tr><th>Loan Term</th><th>Monthly Payment</th><th>Total Repaid</th><th>Total Interest Paid</th></tr></thead>
+          <tbody>
+            <tr><td><strong>15 Years (180 mo)</strong></td><td>$2,177.77</td><td>$391,998.33</td><td>$141,998.33</td></tr>
+            <tr><td><strong>30 Years (360 mo)</strong></td><td>$1,580.17</td><td>$568,861.22</td><td>$318,861.22</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Educational estimates exclude property taxes, homeowner insurance (PITI), HOA dues, and lender origination points.</p>
+
+      <div class="cs-related-bar">
+        <strong>Learn More:</strong> Read <a href="/blog/amortization-loan-emi-formula-explained/">How Loan Amortization &amp; Monthly EMI Payments Work</a>, forecast savings with the <a href="/compound-interest-apy-calculator/">Compound Interest Calculator</a>, or explore <a href="https://solvecalc.site/loan-payment-calculator/">solvecalc.site/loan-payment-calculator/</a>.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="cs-site-footer">
+    <div class="cs-footer-inner">
+        <div><h4>SolveCalc</h4><p style="font-size:0.9rem; line-height:1.65; margin:0;">Free browser-based algebra, geometry, and finance calculators running locally with zero sign-up or server tracking.</p></div>
+        <div><h4>Calculators &amp; Guides</h4><ul><li><a href="/quadratic-equation-solver/">Quadratic Equation Solver</a></li><li><a href="/loan-emi-mortgage-calculator/">Loan &amp; Mortgage EMI</a></li><li><a href="/compound-interest-apy-calculator/">Compound Interest &amp; APY</a></li><li><a href="/linear-system-solver/">2×2 Linear System Solver</a></li><li><a href="/geometry-area-volume-calculator/">Geometry Area &amp; Volume</a></li><li><a href="/blog/">Math &amp; Finance Blog (6)</a></li></ul></div>
+        <div><h4>Full Suite &amp; Support</h4><ul><li><a href="/">Scientific Calculator</a></li><li><a href="/about/">About &amp; Privacy</a></li><li><a href="https://solvecalc.site/">SolveCalc Main Hub (solvecalc.site)</a></li><li><a href="mailto:team@solvecalc.site">team@solvecalc.site</a></li></ul></div>
+    </div>
+    <div class="cs-footer-bottom"><span>&copy; 2026 SolveCalc. Client-Side Educational Computing.</span><span>100% Free &bull; Zero Tracking &bull; No Ads</span></div>
+</footer>
+
+<script>
+function setLoan(p,r,y){
+  document.getElementById('lp').value = p;
+  document.getElementById('lr').value = r;
+  document.getElementById('ly').value = y;
+  calcLoan();
+}
+function money(n){ return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function calcLoan(){
+  const P = parseFloat(document.getElementById('lp').value);
+  const apr = parseFloat(document.getElementById('lr').value);
+  const yrs = parseFloat(document.getElementById('ly').value);
+  const out = document.getElementById('lOut');
+  if ([P,apr,yrs].some(v => Number.isNaN(v) || !Number.isFinite(v)) || P <= 0 || apr < 0 || yrs <= 0) {
+    out.innerHTML = '<strong>Invalid Input:</strong> Loan amount and term must be positive, and APR cannot be negative.';
+    return;
+  }
+  const N = Math.round(yrs * 12);
+  if (N < 1) {
+    out.innerHTML = '<strong>Invalid Term:</strong> Term must represent at least 1 monthly payment.';
+    return;
+  }
+  let emi = 0, firstInt = 0, firstPrin = 0;
+  if (apr === 0) {
+    emi = P / N;
+    firstInt = 0;
+    firstPrin = emi;
+  } else {
+    const i = (apr / 100) / 12;
+    const factor = Math.pow(1 + i, N);
+    emi = P * (i * factor) / (factor - 1);
+    firstInt = P * i;
+    firstPrin = emi - firstInt;
+  }
+  const totalPay = emi * N;
+  const totalInt = totalPay - P;
+  out.innerHTML = '<strong>Monthly EMI Payment:</strong> ' + money(emi) + '/mo' +
+    '<div class="cs-steps-list">' +
+    '<div><strong>Total Repaid (' + N + ' months):</strong> ' + money(totalPay) + '</div>' +
+    '<div><strong>Total Interest Cost:</strong> ' + money(totalInt) + ' (' + ((totalInt / totalPay) * 100).toFixed(1) + '% of total)</div>' +
+    '<div><strong>Month 1 Split:</strong> ' + money(firstInt) + ' interest + ' + money(firstPrin) + ' principal reduction</div>' +
+    '</div>';
+}
+document.addEventListener('DOMContentLoaded', function(){
+  document.getElementById('lCalcBtn').addEventListener('click', calcLoan);
+  document.getElementById('lResetBtn').addEventListener('click', function(){ setLoan(250000,6.5,30); });
+  calcLoan();
+});
+</script>
+<script src="/assets/hero-calc.js"></script>
+</body>
+</html>

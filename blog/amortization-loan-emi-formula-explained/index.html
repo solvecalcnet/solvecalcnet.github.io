@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Loan Amortization &amp; Monthly EMI Payments Work | SolveCalc</title>
+<meta name="description" content="Step-by-step guide to the monthly loan amortization EMI formula on SolveCalc. Includes Month 1-3 schedule breakdown, 15 vs 30 year comparison, and extra principal strategies.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://sovecalcnet.github.io/blog/amortization-loan-emi-formula-explained/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SolveCalc">
+<meta property="og:url" content="https://sovecalcnet.github.io/blog/amortization-loan-emi-formula-explained/">
+<meta property="og:title" content="How Loan Amortization &amp; Monthly EMI Payments Work | SolveCalc">
+<meta property="og:description" content="Understand how monthly EMI splits between interest and principal and how extra payments cut lifetime interest.">
+<meta property="og:image" content="https://sovecalcnet.github.io/assets/calculator-preview.jpg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#10B981">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+try { if (localStorage.getItem('cs_ui_dark_mode') === '1') document.documentElement.classList.add('dark-theme'); } catch(e) {}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "How Loan Amortization & Monthly EMI Payments Work",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": { "@type": "Organization", "name": "SolveCalc", "url": "https://sovecalcnet.github.io/" },
+      "publisher": { "@type": "Organization", "name": "SolveCalc", "url": "https://solvecalc.site/" },
+      "mainEntityOfPage": "https://sovecalcnet.github.io/blog/amortization-loan-emi-formula-explained/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sovecalcnet.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://sovecalcnet.github.io/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "Loan Amortization & EMI Formula", "item": "https://sovecalcnet.github.io/blog/amortization-loan-emi-formula-explained/" }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<header class="cs-site-header">
+    <div class="cs-header-inner">
+        <a href="/" class="cs-brand-link" aria-label="SolveCalc Home"><span class="cs-brand-badge">fx</span><span>SolveCalc</span></a>
+        <nav class="cs-nav" aria-label="Main navigation">
+            <a href="/">Home</a><a href="/quadratic-equation-solver/">Quadratics</a><a href="/loan-emi-mortgage-calculator/">Loans &amp; EMI</a><a href="/compound-interest-apy-calculator/">Compound Interest</a><a href="/linear-system-solver/">Systems</a><a href="/geometry-area-volume-calculator/">Geometry</a><a href="/blog/">Blog</a><a href="/about/">About</a>
+            <button type="button" id="csThemeToggle" class="cs-theme-toggle-btn" aria-label="Toggle dark mode">🌙 Dark</button>
+        </nav>
+    </div>
+</header>
+
+<main>
+  <section class="cs-tool-page-hero">
+    <div class="cs-breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; Loan Amortization &amp; EMI Formula</div>
+    <div class="cs-container" style="max-width:900px;">
+      <span class="cs-blog-pill">Loan &amp; Mortgage Math &bull; Updated December 2026</span>
+      <h1 class="cs-hero-title" style="font-size:2.15rem; margin:6px 0 10px;">How Loan Amortization &amp; Monthly EMI Payments Work</h1>
+      <p class="cs-section-sub" style="margin:0;">Learn how lenders compute equal monthly installments (EMI), why early interest dominates Year 1, and how term length alters total borrowing cost.</p>
+    </div>
+  </section>
+
+  <article class="cs-article-shell" style="margin-top:28px;">
+    <div class="cs-article-box">
+      <div class="cs-verdict-banner">
+        <strong>Core Concept:</strong> In an amortized loan, your monthly payment stays constant, while the internal split shifts each month from mostly interest at the start to mostly principal toward payoff. Calculate any loan scenario in the <a href="/loan-emi-mortgage-calculator/">SolveCalc Loan &amp; Mortgage EMI Calculator</a>.
+      </div>
+
+      <h2>1. The Standard Monthly Payment (EMI) Formula</h2>
+      <p>Banks solve the present value of an annuity equation so that <code>N</code> equal payments exactly pay off principal <code>P</code> plus accrued monthly interest:</p>
+      <div class="cs-formula-banner">M = P &times; [i(1 + i)<sup>N</sup>] / [(1 + i)<sup>N</sup> &minus; 1] &nbsp;&bull;&nbsp; i = (APR / 100) / 12</div>
+
+      <h2>2. Worked Schedule Proof ($35,000 Auto Loan at 6.0% APR for 5 Years)</h2>
+      <p>With <code>P = $35,000</code>, monthly rate <code>i = 0.06 / 12 = 0.005</code> (0.5% per month), and <code>N = 60</code> months, the fixed payment equals <strong>$676.65/month</strong>. Here is how the first 3 months amortize:</p>
+      <div class="cs-table-wrap">
+        <table class="cs-data-table">
+          <thead><tr><th>Month</th><th>Starting Balance</th><th>Monthly Payment</th><th>Interest Charged (0.5%)</th><th>Principal Paid</th><th>Ending Balance</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td>$35,000.00</td><td>$676.65</td><td>$175.00</td><td>$501.65</td><td>$34,498.35</td></tr>
+            <tr><td><strong>2</strong></td><td>$34,498.35</td><td>$676.65</td><td>$172.49</td><td>$504.16</td><td>$33,994.19</td></tr>
+            <tr><td><strong>3</strong></td><td>$33,994.19</td><td>$676.65</td><td>$169.97</td><td>$506.68</td><td>$33,487.51</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Notice how Month 2 charges <code>$2.51</code> less interest than Month 1 because remaining principal dropped by <code>$501.65</code> — every dollar of principal repaid permanently saves future interest.</p>
+
+      <h2>3. Three Common Borrower Mistakes</h2>
+      <ul>
+        <li><strong>Focusing only on monthly payment size:</strong> Stretching an auto loan from 48 months to 84 months lowers the monthly bill while quietly multiplying lifetime interest charges.</li>
+        <li><strong>Dividing annual APR directly without checking compounding:</strong> Monthly EMI formulas require dividing APR by <code>12</code> and converting years to <code>months &times; 12</code>.</li>
+        <li><strong>Forgetting 0% promo arithmetic:</strong> At 0% APR, <code>(1 + i)^N &minus; 1 = 0</code> in the standard formula; true payment is simply <code>P / N</code>.</li>
+      </ul>
+
+      <div class="cs-related-bar">
+        <strong>Next Steps:</strong> Run numbers in the <a href="/loan-emi-mortgage-calculator/">Loan &amp; Mortgage EMI Calculator</a>, compare savings growth in our <a href="/blog/compound-interest-vs-simple-interest-apy-guide/">Compound Interest &amp; APY Guide</a>, or explore full amortization tools at <a href="https://solvecalc.site/mortgage-calculator/">solvecalc.site/mortgage-calculator/</a>.
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="cs-site-footer">
+    <div class="cs-footer-inner">
+        <div><h4>SolveCalc</h4><p style="font-size:0.9rem; line-height:1.65; margin:0;">Free browser-based algebra, geometry, and finance calculators running locally with zero sign-up or server tracking.</p></div>
+        <div><h4>Calculators &amp; Guides</h4><ul><li><a href="/quadratic-equation-solver/">Quadratic Equation Solver</a></li><li><a href="/loan-emi-mortgage-calculator/">Loan &amp; Mortgage EMI</a></li><li><a href="/compound-interest-apy-calculator/">Compound Interest &amp; APY</a></li><li><a href="/linear-system-solver/">2×2 Linear System Solver</a></li><li><a href="/geometry-area-volume-calculator/">Geometry Area &amp; Volume</a></li><li><a href="/blog/">Math &amp; Finance Blog (6)</a></li></ul></div>
+        <div><h4>Full Suite &amp; Support</h4><ul><li><a href="/">Scientific Calculator</a></li><li><a href="/about/">About &amp; Privacy</a></li><li><a href="https://solvecalc.site/">SolveCalc Main Hub (solvecalc.site)</a></li><li><a href="mailto:team@solvecalc.site">team@solvecalc.site</a></li></ul></div>
+    </div>
+    <div class="cs-footer-bottom"><span>&copy; 2026 SolveCalc. Client-Side Educational Computing.</span><span>100% Free &bull; Zero Tracking &bull; No Ads</span></div>
+</footer>
+<script src="/assets/hero-calc.js"></script>
+</body>
+</html>

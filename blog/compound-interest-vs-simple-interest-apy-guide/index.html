@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound vs Simple Interest: APY Formula &amp; Rule of 72 | SolveCalc</title>
+<meta name="description" content="Learn the difference between compound interest and simple interest on SolveCalc. Includes effective APY formula, compounding frequency table, Rule of 72, and 10-year worked math proof.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://sovecalcnet.github.io/blog/compound-interest-vs-simple-interest-apy-guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SolveCalc">
+<meta property="og:url" content="https://sovecalcnet.github.io/blog/compound-interest-vs-simple-interest-apy-guide/">
+<meta property="og:title" content="Compound vs Simple Interest: APY Formula &amp; Rule of 72 | SolveCalc">
+<meta property="og:description" content="Compare simple vs compound interest, APR vs APY, and Rule of 72 doubling speed with exact worked tables.">
+<meta property="og:image" content="https://sovecalcnet.github.io/assets/calculator-preview.jpg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#10B981">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+try { if (localStorage.getItem('cs_ui_dark_mode') === '1') document.documentElement.classList.add('dark-theme'); } catch(e) {}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Compound Interest vs Simple Interest: APY Formula & Rule of 72",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": { "@type": "Organization", "name": "SolveCalc", "url": "https://sovecalcnet.github.io/" },
+      "publisher": { "@type": "Organization", "name": "SolveCalc", "url": "https://solvecalc.site/" },
+      "mainEntityOfPage": "https://sovecalcnet.github.io/blog/compound-interest-vs-simple-interest-apy-guide/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sovecalcnet.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://sovecalcnet.github.io/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "Compound vs Simple Interest", "item": "https://sovecalcnet.github.io/blog/compound-interest-vs-simple-interest-apy-guide/" }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<header class="cs-site-header">
+    <div class="cs-header-inner">
+        <a href="/" class="cs-brand-link" aria-label="SolveCalc Home"><span class="cs-brand-badge">fx</span><span>SolveCalc</span></a>
+        <nav class="cs-nav" aria-label="Main navigation">
+            <a href="/">Home</a><a href="/quadratic-equation-solver/">Quadratics</a><a href="/loan-emi-mortgage-calculator/">Loans &amp; EMI</a><a href="/compound-interest-apy-calculator/">Compound Interest</a><a href="/linear-system-solver/">Systems</a><a href="/geometry-area-volume-calculator/">Geometry</a><a href="/blog/">Blog</a><a href="/about/">About</a>
+            <button type="button" id="csThemeToggle" class="cs-theme-toggle-btn" aria-label="Toggle dark mode">🌙 Dark</button>
+        </nav>
+    </div>
+</header>
+
+<main>
+  <section class="cs-tool-page-hero">
+    <div class="cs-breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; Compound vs Simple Interest &amp; APY</div>
+    <div class="cs-container" style="max-width:900px;">
+      <span class="cs-blog-pill">Personal Finance Guide &bull; Updated December 2026</span>
+      <h1 class="cs-hero-title" style="font-size:2.15rem; margin:6px 0 10px;">Compound Interest vs Simple Interest: APY Formula &amp; Rule of 72</h1>
+      <p class="cs-section-sub" style="margin:0;">How compounding frequency shapes 10-year wealth, why APY differs from nominal APR, and how the Rule of 72 estimates doubling time.</p>
+    </div>
+  </section>
+
+  <article class="cs-article-shell" style="margin-top:28px;">
+    <div class="cs-article-box">
+      <div class="cs-verdict-banner">
+        <strong>Key Takeaway:</strong> Simple interest earns interest solely on your original deposit (<code>I = Prt</code>), whereas compound interest reinvests prior interest every cycle (<code>A = P(1 + r/n)<sup>nt</sup></code>). Model any rate and horizon instantly with our <a href="/compound-interest-apy-calculator/">SolveCalc Compound Interest &amp; APY Calculator</a>.
+      </div>
+
+      <h2>1. The Mathematical Difference: Linear vs Exponential Growth</h2>
+      <p>Suppose you invest <code>$10,000</code> at <code>7%</code> annual interest. Under <strong>simple interest</strong>, you receive <code>$700</code> every single year — your balance grows by a flat straight line. Under <strong>compound interest</strong>, Year 1 pays <code>$700</code> (or slightly more if compounded monthly), and Year 2 calculates <code>7%</code> on <code>$10,700+</code>, creating an upward curve that accelerates over time.</p>
+      <div class="cs-formula-banner">Simple: A = P(1 + rt) &nbsp;|&nbsp; Compound: A = P(1 + r/n)<sup>nt</sup> &nbsp;|&nbsp; Effective APY = (1 + r/n)<sup>n</sup> &minus; 1</div>
+
+      <h2>2. Comparing $10,000 at 7% APR Over 10 &amp; 20 Years</h2>
+      <div class="cs-table-wrap">
+        <table class="cs-data-table">
+          <thead><tr><th>Compounding Model</th><th>Effective APY</th><th>Balance at 10 Years</th><th>Balance at 20 Years</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Simple Interest (Linear)</strong></td><td>N/A</td><td>$17,000.00</td><td>$24,000.00</td></tr>
+            <tr><td><strong>Annual (n = 1)</strong></td><td>7.0000%</td><td>$19,671.51</td><td>$38,696.84</td></tr>
+            <tr><td><strong>Quarterly (n = 4)</strong></td><td>7.1859%</td><td>$20,015.97</td><td>$40,063.92</td></tr>
+            <tr><td><strong>Monthly (n = 12)</strong></td><td>7.2290%</td><td>$20,096.61</td><td>$40,387.39</td></tr>
+            <tr><td><strong>Daily (n = 365)</strong></td><td>7.2501%</td><td>$20,136.18</td><td>$40,546.60</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Notice two practical insights from the table: first, over 20 years, monthly compounding delivers <strong>$40,387.39</strong> vs <strong>$24,000.00</strong> simple interest — more than <strong>$16,387 extra return</strong> from compounding alone. Second, switching from annual to monthly moves the needle noticeably, while daily vs monthly adds only modest incremental yield.</p>
+
+      <h2>3. Mental Math With the Rule of 72</h2>
+      <p>Investors quickly estimate how long it takes an account to double using <code>Years &approx; 72 / Rate%</code>. At <code>7.2%</code> effective yield, money doubles roughly every <code>72 / 7.2 = 10 years</code> — which matches our 10-year table row almost to the dollar (<code>$10,000 &rarr; $20,096</code>)!</p>
+
+      <h2>4. Common Financial Mistakes</h2>
+      <ul>
+        <li><strong>Using percentage without decimal conversion:</strong> Writing <code>r = 7</code> instead of <code>0.07</code> in formulas overstates returns astronomically.</li>
+        <li><strong>Confusing APR with APY when comparing banks:</strong> Always compare <strong>APY</strong> across savings accounts and CDs because APY already factors in compounding frequency <code>n</code>.</li>
+        <li><strong>Ignoring inflation &amp; taxes:</strong> Nominal balances reflect pre-tax, pre-inflation figures; compare real purchasing power separately.</li>
+      </ul>
+
+      <div class="cs-related-bar">
+        <strong>Try It Yourself:</strong> Test different compounding frequencies in the <a href="/compound-interest-apy-calculator/">Compound Interest &amp; APY Calculator</a>, compare debt payoff in <a href="/blog/amortization-loan-emi-formula-explained/">How Loan Amortization Works</a>, or browse <a href="https://solvecalc.site/finance/">SolveCalc Finance Hub (solvecalc.site)</a>.
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="cs-site-footer">
+    <div class="cs-footer-inner">
+        <div><h4>SolveCalc</h4><p style="font-size:0.9rem; line-height:1.65; margin:0;">Free browser-based algebra, geometry, and finance calculators running locally with zero sign-up or server tracking.</p></div>
+        <div><h4>Calculators &amp; Guides</h4><ul><li><a href="/quadratic-equation-solver/">Quadratic Equation Solver</a></li><li><a href="/loan-emi-mortgage-calculator/">Loan &amp; Mortgage EMI</a></li><li><a href="/compound-interest-apy-calculator/">Compound Interest &amp; APY</a></li><li><a href="/linear-system-solver/">2×2 Linear System Solver</a></li><li><a href="/geometry-area-volume-calculator/">Geometry Area &amp; Volume</a></li><li><a href="/blog/">Math &amp; Finance Blog (6)</a></li></ul></div>
+        <div><h4>Full Suite &amp; Support</h4><ul><li><a href="/">Scientific Calculator</a></li><li><a href="/about/">About &amp; Privacy</a></li><li><a href="https://solvecalc.site/">SolveCalc Main Hub (solvecalc.site)</a></li><li><a href="mailto:team@solvecalc.site">team@solvecalc.site</a></li></ul></div>
+    </div>
+    <div class="cs-footer-bottom"><span>&copy; 2026 SolveCalc. Client-Side Educational Computing.</span><span>100% Free &bull; Zero Tracking &bull; No Ads</span></div>
+</footer>
+<script src="/assets/hero-calc.js"></script>
+</body>
+</html>

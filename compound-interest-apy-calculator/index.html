@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Interest &amp; APY Growth Calculator | SolveCalc</title>
+<meta name="description" content="Calculate compound interest future value A = P(1 + r/n)^(nt), effective APY yield, total interest earned, and Rule of 72 doubling time on SolveCalc.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://sovecalcnet.github.io/compound-interest-apy-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolveCalc">
+<meta property="og:url" content="https://sovecalcnet.github.io/compound-interest-apy-calculator/">
+<meta property="og:title" content="Compound Interest &amp; APY Growth Calculator | SolveCalc">
+<meta property="og:description" content="Forecast compound investment returns with annual, quarterly, monthly, or daily compounding and Rule of 72 doubling time.">
+<meta property="og:image" content="https://sovecalcnet.github.io/assets/calculator-preview.jpg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#10B981">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+try { if (localStorage.getItem('cs_ui_dark_mode') === '1') document.documentElement.classList.add('dark-theme'); } catch(e) {}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "SolveCalc Compound Interest & APY Calculator",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "url": "https://sovecalcnet.github.io/compound-interest-apy-calculator/",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sovecalcnet.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Compound Interest & APY Calculator", "item": "https://sovecalcnet.github.io/compound-interest-apy-calculator/" }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<header class="cs-site-header">
+    <div class="cs-header-inner">
+        <a href="/" class="cs-brand-link" aria-label="SolveCalc Home">
+            <span class="cs-brand-badge">fx</span>
+            <span>SolveCalc</span>
+        </a>
+        <nav class="cs-nav" aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/quadratic-equation-solver/">Quadratics</a>
+            <a href="/loan-emi-mortgage-calculator/">Loans &amp; EMI</a>
+            <a href="/compound-interest-apy-calculator/">Compound Interest</a>
+            <a href="/linear-system-solver/">Systems</a>
+            <a href="/geometry-area-volume-calculator/">Geometry</a>
+            <a href="/blog/">Blog</a>
+            <a href="/about/">About</a>
+            <button type="button" id="csThemeToggle" class="cs-theme-toggle-btn" aria-label="Toggle dark mode">🌙 Dark</button>
+        </nav>
+    </div>
+</header>
+
+<main>
+  <section class="cs-tool-page-hero">
+    <div class="cs-breadcrumb"><a href="/">Home</a> &rsaquo; Compound Interest &amp; APY Calculator</div>
+    <div class="cs-container" style="max-width:940px;">
+      <h1 class="cs-hero-title" style="font-size:2.1rem; margin:0 0 8px;">Compound Interest &amp; APY Calculator</h1>
+      <p class="cs-section-sub" style="margin:0;">Calculate exponential future value, effective annual yield (APY), and Rule of 72 doubling speed step by step.</p>
+    </div>
+  </section>
+
+  <div class="cs-tool-card-shell">
+    <div class="cs-form-grid">
+      <div class="cs-field">
+        <label for="cp">Starting Principal ($)</label>
+        <input type="number" id="cp" step="any" min="0" value="10000">
+      </div>
+      <div class="cs-field">
+        <label for="cr">Annual Interest Rate (%)</label>
+        <input type="number" id="cr" step="any" value="7">
+      </div>
+      <div class="cs-field">
+        <label for="ct">Time Horizon (Years)</label>
+        <input type="number" id="ct" step="any" min="0" value="10">
+      </div>
+      <div class="cs-field">
+        <label for="cn">Compounding Frequency</label>
+        <select id="cn">
+          <option value="1">Annually (n = 1)</option>
+          <option value="4">Quarterly (n = 4)</option>
+          <option value="12" selected>Monthly (n = 12)</option>
+          <option value="365">Daily (n = 365)</option>
+        </select>
+      </div>
+    </div>
+    <div class="cs-btn-row">
+      <button type="button" class="cs-btn-calc" id="cCalcBtn">Calculate Future Value</button>
+      <button type="button" class="cs-btn-sec" onclick="setComp(5000,5,15,365)">Daily 5% (15 Yr)</button>
+      <button type="button" class="cs-btn-sec" onclick="setComp(25000,8,20,1)">Retirement 8% (20 Yr)</button>
+      <button type="button" class="cs-btn-sec" id="cResetBtn">Reset</button>
+    </div>
+    <div id="cOut" class="cs-result-panel"></div>
+  </div>
+
+  <section class="cs-article-shell">
+    <div class="cs-article-box">
+      <h2>Compound Interest &amp; Effective APY Formulas</h2>
+      <div class="cs-formula-banner">A = P(1 + r / n)<sup>nt</sup> &nbsp;&bull;&nbsp; APY = (1 + r / n)<sup>n</sup> &minus; 1</div>
+      <p>Unlike simple interest (which grows linearly by <code>P &times; r &times; t</code>), compound interest adds earned interest back into the base principal every period <code>n</code>, accelerating long-term growth.</p>
+      <ul>
+        <li><strong>Effective APY vs Nominal APR:</strong> A savings certificate quoting 6.00% compounded monthly has an effective yield of <code>(1 + 0.06/12)¹² &minus; 1 = 6.1678%</code> APY.</li>
+        <li><strong>Rule of 72 Shortcut:</strong> Divide <code>72</code> by the annual percentage rate to estimate how many years it takes your money to double (at 8%, roughly 9 years).</li>
+      </ul>
+      <div class="cs-related-bar">
+        <strong>Learn More:</strong> Explore our 10-year comparison table in <a href="/blog/compound-interest-vs-simple-interest-apy-guide/">Compound vs Simple Interest &amp; APY Guide</a>, or check <a href="https://solvecalc.site/compound-interest-calculator/">solvecalc.site/compound-interest-calculator/</a>.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="cs-site-footer">
+    <div class="cs-footer-inner">
+        <div><h4>SolveCalc</h4><p style="font-size:0.9rem; line-height:1.65; margin:0;">Free browser-based algebra, geometry, and finance calculators running locally with zero sign-up or server tracking.</p></div>
+        <div><h4>Calculators &amp; Guides</h4><ul><li><a href="/quadratic-equation-solver/">Quadratic Equation Solver</a></li><li><a href="/loan-emi-mortgage-calculator/">Loan &amp; Mortgage EMI</a></li><li><a href="/compound-interest-apy-calculator/">Compound Interest &amp; APY</a></li><li><a href="/linear-system-solver/">2×2 Linear System Solver</a></li><li><a href="/geometry-area-volume-calculator/">Geometry Area &amp; Volume</a></li><li><a href="/blog/">Math &amp; Finance Blog (6)</a></li></ul></div>
+        <div><h4>Full Suite &amp; Support</h4><ul><li><a href="/">Scientific Calculator</a></li><li><a href="/about/">About &amp; Privacy</a></li><li><a href="https://solvecalc.site/">SolveCalc Main Hub (solvecalc.site)</a></li><li><a href="mailto:team@solvecalc.site">team@solvecalc.site</a></li></ul></div>
+    </div>
+    <div class="cs-footer-bottom"><span>&copy; 2026 SolveCalc. Client-Side Educational Computing.</span><span>100% Free &bull; Zero Tracking &bull; No Ads</span></div>
+</footer>
+
+<script>
+function setComp(p,r,t,n){
+  document.getElementById('cp').value = p;
+  document.getElementById('cr').value = r;
+  document.getElementById('ct').value = t;
+  document.getElementById('cn').value = String(n);
+  calcComp();
+}
+function money(n){ return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function calcComp(){
+  const P = parseFloat(document.getElementById('cp').value);
+  const ratePct = parseFloat(document.getElementById('cr').value);
+  const t = parseFloat(document.getElementById('ct').value);
+  const n = parseInt(document.getElementById('cn').value, 10) || 12;
+  const out = document.getElementById('cOut');
+  if ([P,ratePct,t].some(v => Number.isNaN(v) || !Number.isFinite(v)) || P < 0 || t < 0) {
+    out.innerHTML = '<strong>Invalid Input:</strong> Starting principal and years cannot be negative.';
+    return;
+  }
+  const r = ratePct / 100;
+  const future = P * Math.pow(1 + r / n, n * t);
+  const gain = future - P;
+  const simple = P * r * t;
+  const apy = (Math.pow(1 + r / n, n) - 1) * 100;
+  const rule72 = ratePct > 0 ? (72 / ratePct).toFixed(1) + ' years' : 'N/A (rate ≤ 0%)';
+  out.innerHTML = '<strong>Future Balance:</strong> ' + money(future) + ' &nbsp;|&nbsp; <strong>Interest Earned:</strong> ' + money(gain) +
+    '<div class="cs-steps-list">' +
+    '<div><strong>Effective Annual Yield (APY):</strong> ' + apy.toFixed(4) + '%</div>' +
+    '<div><strong>Compound Bonus Over Simple Interest:</strong> +' + money(gain - simple) + '</div>' +
+    '<div><strong>Rule of 72 Doubling Estimate:</strong> ~' + rule72 + '</div>' +
+    '</div>';
+}
+document.addEventListener('DOMContentLoaded', function(){
+  document.getElementById('cCalcBtn').addEventListener('click', calcComp);
+  document.getElementById('cResetBtn').addEventListener('click', function(){ setComp(10000,7,10,12); });
+  calcComp();
+});
+</script>
+<script src="/assets/hero-calc.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometry Area, Perimeter &amp; 3D Volume Calculator | SolveCalc</title>
+<meta name="description" content="Calculate exact 2D area, perimeter/circumference, surface area, and 3D volume for circles, rectangles, triangles (Heron's formula), cylinders, and spheres on SolveCalc.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://sovecalcnet.github.io/geometry-area-volume-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolveCalc">
+<meta property="og:url" content="https://sovecalcnet.github.io/geometry-area-volume-calculator/">
+<meta property="og:title" content="Geometry Area, Perimeter &amp; 3D Volume Calculator | SolveCalc">
+<meta property="og:description" content="Compute circle, triangle, rectangle, cylinder, and sphere measurements step by step locally in your browser.">
+<meta property="og:image" content="https://sovecalcnet.github.io/assets/calculator-preview.jpg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#10B981">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+try { if (localStorage.getItem('cs_ui_dark_mode') === '1') document.documentElement.classList.add('dark-theme'); } catch(e) {}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "SolveCalc Geometry Area & Volume Calculator",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "All",
+      "url": "https://sovecalcnet.github.io/geometry-area-volume-calculator/",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sovecalcnet.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Geometry Area & Volume Calculator", "item": "https://sovecalcnet.github.io/geometry-area-volume-calculator/" }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body>
+<header class="cs-site-header">
+    <div class="cs-header-inner">
+        <a href="/" class="cs-brand-link" aria-label="SolveCalc Home">
+            <span class="cs-brand-badge">fx</span>
+            <span>SolveCalc</span>
+        </a>
+        <nav class="cs-nav" aria-label="Main navigation">
+            <a href="/">Home</a>
+            <a href="/quadratic-equation-solver/">Quadratics</a>
+            <a href="/loan-emi-mortgage-calculator/">Loans &amp; EMI</a>
+            <a href="/compound-interest-apy-calculator/">Compound Interest</a>
+            <a href="/linear-system-solver/">Systems</a>
+            <a href="/geometry-area-volume-calculator/">Geometry</a>
+            <a href="/blog/">Blog</a>
+            <a href="/about/">About</a>
+            <button type="button" id="csThemeToggle" class="cs-theme-toggle-btn" aria-label="Toggle dark mode">🌙 Dark</button>
+        </nav>
+    </div>
+</header>
+
+<main>
+  <section class="cs-tool-page-hero">
+    <div class="cs-breadcrumb"><a href="/">Home</a> &rsaquo; Geometry Area &amp; Volume Calculator</div>
+    <div class="cs-container" style="max-width:940px;">
+      <h1 class="cs-hero-title" style="font-size:2.1rem; margin:0 0 8px;">Geometry Area, Surface Area &amp; Volume Calculator</h1>
+      <p class="cs-section-sub" style="margin:0;">Select a 2D shape or 3D solid to verify area, perimeter, surface area, and volume with step-by-step geometry formulas.</p>
+    </div>
+  </section>
+
+  <div class="cs-tool-card-shell">
+    <div class="cs-form-grid">
+      <div class="cs-field">
+        <label for="gShape">Shape / 3D Solid</label>
+        <select id="gShape">
+          <option value="circle">Circle (2D)</option>
+          <option value="rectangle">Rectangle (2D)</option>
+          <option value="triangle">Triangle by 3 Sides (2D Heron)</option>
+          <option value="cylinder" selected>Cylinder (3D)</option>
+          <option value="sphere">Sphere (3D)</option>
+        </select>
+      </div>
+      <div class="cs-field" id="gf1Wrap"><label id="gf1Lbl" for="gf1">Radius (r)</label><input type="number" id="gf1" step="any" min="0.0001" value="5"></div>
+      <div class="cs-field" id="gf2Wrap"><label id="gf2Lbl" for="gf2">Height (h)</label><input type="number" id="gf2" step="any" min="0.0001" value="12"></div>
+      <div class="cs-field" id="gf3Wrap" style="display:none;"><label id="gf3Lbl" for="gf3">Side c</label><input type="number" id="gf3" step="any" min="0.0001" value="5"></div>
+    </div>
+    <div class="cs-btn-row">
+      <button type="button" class="cs-btn-calc" id="gCalcBtn">Calculate Geometry</button>
+      <button type="button" class="cs-btn-sec" id="gResetBtn">Reset</button>
+    </div>
+    <div id="gOut" class="cs-result-panel"></div>
+  </div>
+
+  <section class="cs-article-shell">
+    <div class="cs-article-box">
+      <h2>2D &amp; 3D Geometry Formulas Used</h2>
+      <div class="cs-table-wrap">
+        <table class="cs-data-table">
+          <thead><tr><th>Shape</th><th>Area / Surface Area</th><th>Perimeter / Volume</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Circle</strong></td><td><code>A = &pi;r²</code></td><td><code>C = 2&pi;r</code></td></tr>
+            <tr><td><strong>Rectangle</strong></td><td><code>A = l &times; w</code></td><td><code>P = 2(l + w)</code></td></tr>
+            <tr><td><strong>Triangle (a, b, c)</strong></td><td><code>A = &radic;(s(s&minus;a)(s&minus;b)(s&minus;c))</code></td><td><code>P = a + b + c</code>, <code>s = P/2</code></td></tr>
+            <tr><td><strong>Cylinder</strong></td><td><code>SA = 2&pi;r(r + h)</code></td><td><code>V = &pi;r²h</code></td></tr>
+            <tr><td><strong>Sphere</strong></td><td><code>SA = 4&pi;r²</code></td><td><code>V = (4/3)&pi;r³</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cs-related-bar">
+        <strong>Learn More:</strong> Open our <a href="/blog/geometry-area-perimeter-volume-cheat-sheet/">2D Area &amp; 3D Volume Formula Cheat Sheet</a>, or visit <a href="https://solvecalc.site/geometry-solver/">solvecalc.site/geometry-solver/</a>.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="cs-site-footer">
+    <div class="cs-footer-inner">
+        <div><h4>SolveCalc</h4><p style="font-size:0.9rem; line-height:1.65; margin:0;">Free browser-based algebra, geometry, and finance calculators running locally with zero sign-up or server tracking.</p></div>
+        <div><h4>Calculators &amp; Guides</h4><ul><li><a href="/quadratic-equation-solver/">Quadratic Equation Solver</a></li><li><a href="/loan-emi-mortgage-calculator/">Loan &amp; Mortgage EMI</a></li><li><a href="/compound-interest-apy-calculator/">Compound Interest &amp; APY</a></li><li><a href="/linear-system-solver/">2×2 Linear System Solver</a></li><li><a href="/geometry-area-volume-calculator/">Geometry Area &amp; Volume</a></li><li><a href="/blog/">Math &amp; Finance Blog (6)</a></li></ul></div>
+        <div><h4>Full Suite &amp; Support</h4><ul><li><a href="/">Scientific Calculator</a></li><li><a href="/about/">About &amp; Privacy</a></li><li><a href="https://solvecalc.site/">SolveCalc Main Hub (solvecalc.site)</a></li><li><a href="mailto:team@solvecalc.site">team@solvecalc.site</a></li></ul></div>
+    </div>
+    <div class="cs-footer-bottom"><span>&copy; 2026 SolveCalc. Client-Side Educational Computing.</span><span>100% Free &bull; Zero Tracking &bull; No Ads</span></div>
+</footer>
+
+<script>
+function fmt(n){ return String(Math.round(n * 1e6) / 1e6); }
+function updateShapeFields(){
+  const sh = document.getElementById('gShape').value;
+  const w1 = document.getElementById('gf1Wrap'), w2 = document.getElementById('gf2Wrap'), w3 = document.getElementById('gf3Wrap');
+  const l1 = document.getElementById('gf1Lbl'), l2 = document.getElementById('gf2Lbl'), l3 = document.getElementById('gf3Lbl');
+  const f1 = document.getElementById('gf1'), f2 = document.getElementById('gf2'), f3 = document.getElementById('gf3');
+  w1.style.display = 'block'; w2.style.display = 'none'; w3.style.display = 'none';
+  if (sh === 'circle' || sh === 'sphere') {
+    l1.textContent = 'Radius (r)';
+  } else if (sh === 'rectangle') {
+    l1.textContent = 'Length (l)'; l2.textContent = 'Width (w)'; w2.style.display = 'block';
+  } else if (sh === 'cylinder') {
+    l1.textContent = 'Radius (r)'; l2.textContent = 'Height (h)'; w2.style.display = 'block';
+  } else if (sh === 'triangle') {
+    l1.textContent = 'Side a'; l2.textContent = 'Side b'; l3.textContent = 'Side c';
+    w2.style.display = 'block'; w3.style.display = 'block';
+    if (parseFloat(f1.value) === 5 && parseFloat(f2.value) === 12) { f1.value = 3; f2.value = 4; f3.value = 5; }
+  }
+  calcGeo();
+}
+function calcGeo(){
+  const sh = document.getElementById('gShape').value;
+  const a = parseFloat(document.getElementById('gf1').value);
+  const b = parseFloat(document.getElementById('gf2').value);
+  const c = parseFloat(document.getElementById('gf3').value);
+  const out = document.getElementById('gOut');
+  if (Number.isNaN(a) || a <= 0 || ((sh === 'rectangle' || sh === 'cylinder' || sh === 'triangle') && (Number.isNaN(b) || b <= 0)) || (sh === 'triangle' && (Number.isNaN(c) || c <= 0))) {
+    out.innerHTML = '<strong>Invalid Input:</strong> All dimensions must be strictly positive numbers.';
+    return;
+  }
+  if (sh === 'circle') {
+    out.innerHTML = '<strong>Area:</strong> ' + fmt(Math.PI * a * a) + ' sq units &nbsp;|&nbsp; <strong>Circumference:</strong> ' + fmt(2 * Math.PI * a) + ' units' +
+      '<div class="cs-steps-list"><div><strong>Diameter:</strong> ' + fmt(2*a) + ' | <strong>Formula:</strong> A = πr², C = 2πr</div></div>';
+  } else if (sh === 'rectangle') {
+    const diag = Math.sqrt(a*a + b*b);
+    out.innerHTML = '<strong>Area:</strong> ' + fmt(a * b) + ' sq units &nbsp;|&nbsp; <strong>Perimeter:</strong> ' + fmt(2 * (a + b)) + ' units' +
+      '<div class="cs-steps-list"><div><strong>Diagonal:</strong> ' + fmt(diag) + ' units (√(l² + w²))</div></div>';
+  } else if (sh === 'triangle') {
+    if (a + b <= c || a + c <= b || b + c <= a) {
+      out.innerHTML = '<strong>Impossible Triangle:</strong> Sum of any two sides must exceed the third side (triangle inequality).';
+      return;
+    }
+    const p = a + b + c, s = p / 2;
+    const area = Math.sqrt(s * (s - a) * (s - b) * (s - c));
+    out.innerHTML = '<strong>Area:</strong> ' + fmt(area) + ' sq units &nbsp;|&nbsp; <strong>Perimeter:</strong> ' + fmt(p) + ' units' +
+      '<div class="cs-steps-list"><div><strong>Semi-perimeter s:</strong> ' + fmt(s) + ' | <strong>Heron Formula:</strong> √(s(s−a)(s−b)(s−c))</div></div>';
+  } else if (sh === 'cylinder') {
+    const vol = Math.PI * a * a * b;
+    const sa = 2 * Math.PI * a * (a + b);
+    const lat = 2 * Math.PI * a * b;
+    out.innerHTML = '<strong>Volume:</strong> ' + fmt(vol) + ' cubic units &nbsp;|&nbsp; <strong>Total Surface Area:</strong> ' + fmt(sa) + ' sq units' +
+      '<div class="cs-steps-list"><div><strong>Lateral Surface Area:</strong> ' + fmt(lat) + ' sq units (2πrh)</div></div>';
+  } else if (sh === 'sphere') {
+    const vol = (4/3) * Math.PI * Math.pow(a, 3);
+    const sa = 4 * Math.PI * a * a;
+    out.innerHTML = '<strong>Volume:</strong> ' + fmt(vol) + ' cubic units &nbsp;|&nbsp; <strong>Surface Area:</strong> ' + fmt(sa) + ' sq units' +
+      '<div class="cs-steps-list"><div><strong>Formulas:</strong> V = (4/3)πr³, SA = 4πr²</div></div>';
+  }
+}
+document.addEventListener('DOMContentLoaded', function(){
+  document.getElementById('gShape').addEventListener('change', updateShapeFields);
+  document.getElementById('gCalcBtn').addEventListener('click', calcGeo);
+  document.getElementById('gResetBtn').addEventListener('click', function(){
+    document.getElementById('gShape').value = 'cylinder';
+    document.getElementById('gf1').value = 5;
+    document.getElementById('gf2').value = 12;
+    updateShapeFields();
+  });
+  updateShapeFields();
+});
+</script>
+<script src="/assets/hero-calc.js"></script>
+</body>
+</html>
